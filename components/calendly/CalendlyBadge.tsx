@@ -29,7 +29,6 @@ export default function CalendlyBadge({
     let cancelled = false;
     let attempts = 0;
     let timer: number | undefined;
-    let mql: MediaQueryList | undefined;
 
     const initBadge = () => {
       if (cancelled || !window.Calendly) return false;
@@ -62,7 +61,7 @@ export default function CalendlyBadge({
       startPolling();
     };
 
-    mql = window.matchMedia("(min-width: 768px)");
+    const mql = window.matchMedia("(min-width: 768px)");
     maybeInit();
     const onChange = () => maybeInit();
     mql.addEventListener("change", onChange);
@@ -70,7 +69,7 @@ export default function CalendlyBadge({
     return () => {
       cancelled = true;
       if (timer) window.clearInterval(timer);
-      mql?.removeEventListener("change", onChange);
+      mql.removeEventListener("change", onChange);
     };
   }, [url, text, color, textColor, branding]);
 

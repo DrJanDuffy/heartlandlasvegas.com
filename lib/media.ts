@@ -260,7 +260,7 @@ export function photoForPath(path: string): SitePhoto {
   if (path.startsWith("/about")) return photos.agent;
   if (path.startsWith("/floor-plans")) return photos.buyers;
   if (path.startsWith("/model-home-tours")) return photos.newConstruction;
-  if (path.startsWith("/new-construction")) return photos.consultation;
+  if (path.startsWith("/new-construction")) return photos.newConstruction;
   if (path.startsWith("/tule-springs-area-guide")) return photos.aliante;
   if (path.startsWith("/schools")) return photos.centennial;
   if (path.startsWith("/faq")) return photos.consultation;
@@ -287,7 +287,6 @@ export function photoForPath(path: string): SitePhoto {
   if (path.startsWith("/55-plus-communities/sun-city-summerlin"))
     return photos.fiftyFive;
   if (path.startsWith("/55-plus")) return photos.fiftyFive;
-  if (path.startsWith("/new-construction")) return photos.newConstruction;
   if (
     path.startsWith("/luxury") ||
     path.includes("luxury-homes") ||
@@ -435,7 +434,7 @@ export function h3PhotoForPath(path: string): SitePhoto {
     return photos.officeExterior;
   }
   if (path.startsWith("/buyers")) return photos.consultation;
-  if (path.startsWith("/new-construction")) return photos.consultation;
+  if (path.startsWith("/new-construction")) return photos.sellers;
   if (
     path.startsWith("/faq") ||
     path.startsWith("/services") ||
