@@ -12,7 +12,7 @@ export default async function InnerPageChrome({
   return (
     <>
       {!isHome && <AutoBreadcrumbs pathname={pathname} />}
-      <div className={isHome ? undefined : "pt-24"}>{children}</div>
+      <div className="relative">{children}</div>
     </>
   );
 }

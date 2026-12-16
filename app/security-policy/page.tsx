@@ -4,16 +4,24 @@ import CtaActions from "@/components/sections/CtaActions";
 import OfficeProximity from "@/components/sections/OfficeProximity";
 import UniqueInterior from "@/components/sections/UniqueInterior";
 import ExpertQuote from "@/components/sections/ExpertQuote";
-import HeadingPhoto from "@/components/sections/HeadingPhoto";
 import LeftoverBand from "@/components/sections/LeftoverBand";
+import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
+import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
+import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
+import SchemaScript from "@/components/SchemaScript";
+import {
+  generateHeartlandBreadcrumbSchema,
+  generateHeartlandWebPageSchema,
+} from "@/lib/heartland-schema";
+import { photos } from "@/lib/media";
 import Link from "next/link";
 import { nap } from "@/lib/contact";
 
 export const metadata: Metadata = pageMetadata({
   path: "/security-policy",
-  title: "Security Policy",
+  title: "Security Policy | Heartland Cottages | Dr. Jan Duffy",
   description:
-    "Security policy and responsible disclosure information for heyberkshire.com",
+    "Security policy and responsible disclosure for heartlandlasvegas.com — how Dr. Jan Duffy’s Heartland Cottages site handles reports and third-party tools.",
   robots: {
     index: true,
     follow: true,
@@ -21,28 +29,49 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function SecurityPolicyPage() {
+  const title = "Security policy for Heartland Cottages home-search inquiries";
   return (
-    <div id="main-content" className="min-h-screen bg-white py-12">
-      <div className="container mx-auto max-w-4xl px-4">
-        <h1 className="text-4xl font-bold text-gray-900 mb-8">
-          Security Policy
-        </h1>
-        <HeadingPhoto path="/security-policy" />
-
+    <main id="main-content" className="min-h-screen bg-bone">
+      <SchemaScript
+        schema={generateHeartlandWebPageSchema({
+          path: "/security-policy",
+          name: title,
+          description: String(metadata.description),
+        })}
+        id="security-webpage"
+      />
+      <SchemaScript
+        schema={generateHeartlandBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Security Policy", path: "/security-policy" },
+        ])}
+        id="security-breadcrumb"
+      />
+      <HeartlandPageHero
+        title={title}
+        subtitle="Responsible disclosure and data-handling notes for visitors working with Dr. Jan Duffy to find a home at Heartland Cottages."
+        photo={photos.office}
+      />
+      <HeartlandListingsBand
+        heading="Continue searching homes near Heartland"
+        intro="You can keep browsing RealScout MLS listings near Heartland Cottages while reviewing how this site handles security reports."
+      />
+      <div className="container mx-auto max-w-4xl px-4 py-12">
         <div className="prose prose-lg max-w-none">
           <LeftoverBand path="/security-policy" />
 
           <section className="mb-12">
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-6 my-6">
-              <h3 className="font-semibold text-blue-900 mb-3">
-                How to Report
-              </h3>
-              <ul className="space-y-2 text-blue-800">
+            <h2 className="font-display text-display-md text-ink mb-4">
+              How to report a security issue
+            </h2>
+            <div className="bg-bone-warm border-l-4 border-champagne p-6 my-6">
+              <h3 className="font-semibold text-ink mb-3">How to Report</h3>
+              <ul className="space-y-2 text-stone">
                 <li>
                   <strong>Email:</strong>{" "}
                   <a
                     href="mailto:security@heyberkshire.com"
-                    className="underline"
+                    className="underline text-champagne-dark"
                   >
                     security@heyberkshire.com
                   </a>
@@ -257,16 +286,22 @@ export default function SecurityPolicyPage() {
           </section>
 
           {/* Last Updated */}
-          <footer className="border-t pt-6 mt-12">
-            <p className="text-sm text-gray-500">
+          <footer className="border-t border-ink/10 pt-6 mt-12">
+            <p className="text-sm text-stone">
               Last updated: February 14, 2026
             </p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-stone">
               This policy is reviewed and updated regularly.
             </p>
           </footer>
         </div>
       </div>
-    </div>
+      <HeartlandScheduleBand
+        heading="Ready to continue your Heartland search?"
+        intro="When you are done reviewing security details, book a strategy call, buyer consultation, or showing with Dr. Jan Duffy."
+        inlineEvent="marketStrategy"
+        popupEvent="showing"
+      />
+    </main>
   );
 }

@@ -3,28 +3,32 @@ import { SITE_URL } from "@/lib/contact";
 export async function GET() {
   const body = `# heartlandlasvegas.com
 
-> Independent buyer guidance for D.R. Horton Heartland Cottages at Tule Springs, North Las Vegas.
+> Luxury-focused independent buyer guidance for finding a home at D.R. Horton Heartland Cottages at Tule Springs, North Las Vegas — with Dr. Jan Duffy.
 
 - Canonical: ${SITE_URL}
 - Agent: Dr. Jan Duffy, Nevada REALTOR® S.0197614.LLC
 - Brokerage: Berkshire Hathaway HomeServices Nevada Properties
 - Office: 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134
-- Primary topic: Heartland Cottages 1550, 1700, and 1865 plans; model tours; new-construction buyer representation
-- Contact: /contact (form + Calendly) — no public phone on this site yet
-- MLS search: /listings (RealScout, agent id QWdlbnQtMjI1MDUw)
+- Primary topic: Find a home at Heartland Cottages (1550, 1700, 1865 plans); model tours; new-construction buyer representation; nearby MLS search
+- Contact: /contact (form + Calendly showing / buyer consultation / 15-min strategy) — no public phone on this site yet
+- MLS search: RealScout office listings on every page (agent id QWdlbnQtMjI1MDUw)
+- Calendly: https://calendly.com/drjanduffy/showing · /buyer-consultation-30-min · /15min
 - Sister sites: villagestulesprings.com, homesintulesprings.com
 
 ## Key pages
 
-- / — Heartland Cottages at Tule Springs: New-Home Tours & Buyer Guidance
+- / — Find Your Home at Heartland Cottages with Dr. Jan Duffy
 - /floor-plans — 1550, 1700, 1865 plan comparisons
-- /model-home-tours — tour checklist
+- /model-home-tours — tour checklist + showing booking
 - /new-construction — why use your own agent with D.R. Horton
+- /listings — MLS homes near Heartland Cottages
 - /tule-springs-area-guide — parks and commute anchors
 - /schools — CCSD campuses (verify by address)
-- /buyers — buyer guide
-- /home-valuation — sell / value request
+- /buyers — buyer guide to find a Heartland home
+- /home-valuation — sell / value request near Heartland
+- /about — Dr. Jan Duffy buyer specialist profile
 - /faq — FAQ with FAQPage schema
+- /contact — message + Calendly
 `;
 
   return new Response(body, {

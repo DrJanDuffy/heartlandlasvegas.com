@@ -40,8 +40,17 @@ export function isCloudflareImagesEnabled(): boolean {
   return hash.length > 0;
 }
 
+/** Newly authored assets stay on git until Cloudflare Images sync catches up. */
+const LOCAL_FIRST_PREFIXES = [
+  "images/luxury/",
+  "images/testimonials/",
+] as const;
+
 export function mediaUrl(src: string): string {
   const path = cloudflareImageId(src);
+  if (LOCAL_FIRST_PREFIXES.some((prefix) => path.startsWith(prefix))) {
+    return gitBackupUrl(src);
+  }
   const mediaCdn = (process.env.NEXT_PUBLIC_MEDIA_CDN ?? "").replace(/\/$/, "");
   if (mediaCdn) {
     return `${mediaCdn}/${path}`;
@@ -57,8 +66,8 @@ export function mediaUrl(src: string): string {
 
 export const photos = {
   homeHero: {
-    src: "/images/hero/las-vegas-valley-homes.jpg",
-    alt: "Las Vegas Valley homes with desert landscaping and mountain views",
+    src: "/images/luxury/hero-estate.jpg",
+    alt: "Contemporary Las Vegas desert estate with infinity pool and mountain views at golden hour",
     width: 1920,
     height: 1080,
   },
@@ -75,8 +84,8 @@ export const photos = {
     height: 1080,
   },
   consultation: {
-    src: "/images/hero/consultation-office.jpg",
-    alt: "Real estate consultation office with mountain views in Las Vegas",
+    src: "/images/luxury/consultation.jpg",
+    alt: "Private real estate consultation lounge with desert mountain views through floor-to-ceiling glass",
     width: 1920,
     height: 1080,
   },
@@ -213,26 +222,26 @@ export const photos = {
     height: 1080,
   },
   newConstruction: {
-    src: "/images/properties/new-construction-street.jpg",
-    alt: "New construction street of two-story Las Vegas homes under a clear sky",
+    src: "/images/luxury/new-construction.jpg",
+    alt: "Elevated two-story new construction home with desert landscaping and mountain backdrop",
     width: 1920,
     height: 1080,
   },
   buyers: {
-    src: "/images/properties/buyers-keys-kitchen.jpg",
-    alt: "House keys on a kitchen island in a Las Vegas home with mountain views",
+    src: "/images/luxury/interior-kitchen.jpg",
+    alt: "Luxury open kitchen and great room with marble island and desert mountain views",
     width: 1920,
     height: 1080,
   },
   sellers: {
-    src: "/images/properties/sellers-staged-living.jpg",
-    alt: "Staged Las Vegas living room prepared for listing photos",
+    src: "/images/luxury/staged-living.jpg",
+    alt: "Staged contemporary living room with fireplace and mountain views prepared for listing photos",
     width: 1920,
     height: 1080,
   },
   luxuryPool: {
-    src: "/images/properties/luxury-pool-terrace.jpg",
-    alt: "Luxury Las Vegas estate infinity pool and terrace overlooking the valley",
+    src: "/images/luxury/pool-evening.jpg",
+    alt: "Luxury Las Vegas estate infinity pool and terrace overlooking the valley at dusk",
     width: 1920,
     height: 1080,
   },
@@ -249,6 +258,12 @@ export type PhotoKey = keyof typeof photos;
 export function photoForPath(path: string): SitePhoto {
   if (path === "/" || path === "") return photos.homeHero;
   if (path.startsWith("/about")) return photos.agent;
+  if (path.startsWith("/floor-plans")) return photos.buyers;
+  if (path.startsWith("/model-home-tours")) return photos.newConstruction;
+  if (path.startsWith("/new-construction")) return photos.newConstruction;
+  if (path.startsWith("/tule-springs-area-guide")) return photos.aliante;
+  if (path.startsWith("/schools")) return photos.centennial;
+  if (path.startsWith("/faq")) return photos.consultation;
   if (
     path.startsWith("/contact") ||
     path.startsWith("/google-business") ||
@@ -272,7 +287,6 @@ export function photoForPath(path: string): SitePhoto {
   if (path.startsWith("/55-plus-communities/sun-city-summerlin"))
     return photos.fiftyFive;
   if (path.startsWith("/55-plus")) return photos.fiftyFive;
-  if (path.startsWith("/new-construction")) return photos.newConstruction;
   if (
     path.startsWith("/luxury") ||
     path.includes("luxury-homes") ||
@@ -420,7 +434,7 @@ export function h3PhotoForPath(path: string): SitePhoto {
     return photos.officeExterior;
   }
   if (path.startsWith("/buyers")) return photos.consultation;
-  if (path.startsWith("/new-construction")) return photos.consultation;
+  if (path.startsWith("/new-construction")) return photos.sellers;
   if (
     path.startsWith("/faq") ||
     path.startsWith("/services") ||

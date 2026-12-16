@@ -59,6 +59,9 @@ export function BreadcrumbSchema({
 }: {
   items: Array<{ name: string; url: string }>;
 }) {
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://heartlandlasvegas.com"
+  ).replace(/\/$/, "");
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -68,7 +71,7 @@ export function BreadcrumbSchema({
       name: item.name,
       item: item.url.startsWith("http")
         ? item.url
-        : `https://heyberkshire.com${item.url}`,
+        : `${siteUrl}${item.url.startsWith("/") ? item.url : `/${item.url}`}`,
     })),
   };
 

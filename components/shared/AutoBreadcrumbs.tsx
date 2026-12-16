@@ -1,57 +1,23 @@
 import Breadcrumbs, { type Crumb } from "@/components/shared/Breadcrumbs";
 
 const SEGMENT_LABELS: Record<string, string> = {
-  listings: "Las Vegas Homes for Sale",
-  neighborhoods: "Neighborhoods",
-  buyers: "Buyers",
-  sellers: "Sellers",
-  services: "Services",
+  listings: "Homes for Sale",
+  buyers: "Buyer Guide",
   about: "About",
   contact: "Contact",
   faq: "FAQ",
-  relocation: "Relocation",
   "home-valuation": "Home Valuation",
-  "market-insights": "Market Insights",
-  "market-report": "Market Report",
-  "market-update": "Market Update",
-  "investment-properties": "Investment Properties",
-  "luxury-homes": "Luxury Homes",
-  "luxury-homes-las-vegas": "Luxury Homes Las Vegas",
-  "new-construction": "New Construction",
-  "why-berkshire-hathaway": "Why Berkshire Hathaway",
-  "google-business": "Google Business Profile",
+  "new-construction": "Your Agent & the Builder",
   "security-policy": "Security Policy",
-  "first-time-buyers": "First-Time Buyers",
-  "california-relocator": "California Relocators",
-  "divorce-probate": "Divorce & Probate",
-  "move-up": "Move-Up Sellers",
-  downsizing: "Downsizing",
-  "55-plus-communities": "55+ Communities",
-  summerlin: "Summerlin",
-  henderson: "Henderson",
-  "green-valley": "Green Valley",
-  "the-ridges": "The Ridges",
-  inspirada: "Inspirada",
-  "southern-highlands": "Southern Highlands",
-  "mountains-edge": "Mountain's Edge",
-  "centennial-hills": "Centennial Hills",
-  "north-las-vegas": "North Las Vegas",
-  "skye-canyon": "Skye Canyon",
-  "sun-city-anthem": "Sun City Anthem",
-  "sun-city-summerlin": "Sun City Summerlin",
-  "sun-city-aliante": "Sun City Aliante",
-  "solera-anthem": "Solera at Anthem",
-  "trilogy-summerlin": "Trilogy at Summerlin",
-  "heritage-stonebridge": "Heritage at Stonebridge",
-  "del-webb-lake-las-vegas": "Del Webb Lake Las Vegas",
+  "floor-plans": "Cottages Floor Plans",
+  "model-home-tours": "Model Tours",
+  "tule-springs-area-guide": "Tule Springs Area",
+  schools: "Schools",
 };
 
 function humanize(segment: string): string {
   const mapped = SEGMENT_LABELS[segment];
   if (mapped) return mapped;
-  if (/^[A-Za-z0-9_-]{8,}$/.test(segment) && /[0-9]/.test(segment)) {
-    return `Listing ${segment}`;
-  }
   return segment
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -69,15 +35,17 @@ export function crumbsFromPath(pathname: string): Crumb[] {
   return items;
 }
 
+/**
+ * Solid ink strip under the fixed nav so breadcrumbs stay readable on
+ * hero pages and on light error/404 views.
+ */
 export default function AutoBreadcrumbs({ pathname }: { pathname: string }) {
   if (!pathname || pathname === "/") return null;
   const items = crumbsFromPath(pathname);
   return (
-    <div className="pt-28 bg-white border-b border-slate-100">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <Breadcrumbs items={items} />
-        </div>
+    <div className="bg-ink border-b border-white/10 pt-20">
+      <div className="container mx-auto px-4 py-2">
+        <Breadcrumbs items={items} variant="onDark" />
       </div>
     </div>
   );

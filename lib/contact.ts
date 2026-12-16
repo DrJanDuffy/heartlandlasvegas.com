@@ -124,8 +124,10 @@ export const realscout = {
   scriptSrc: "https://em.realscout.com/widgets/realscout-web-components.esm.js",
 } as const;
 
-export const calendly = {
-  showingUrl: "https://calendly.com/drjanduffy/showing",
-} as const;
+export {
+  calendly,
+  calendlyEvents,
+  calendlyPlanForPath,
+} from "./calendly-config";
 
 export const LEAD_SOURCE = "heartlandlasvegas.com";

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Script from "next/script";
 import "./types";
 
 interface CalendlyBadgeProps {
@@ -12,61 +11,67 @@ interface CalendlyBadgeProps {
   branding?: boolean;
 }
 
+/**
+ * Desktop-only floating Calendly badge.
+ * Hidden below md so it does not cover MobileStickyCTA.
+ * Relies on the global Calendly script in root layout.
+ */
 export default function CalendlyBadge({
   url = "https://calendly.com/drjanduffy/showing",
   text = "Schedule time with me",
-  color = "#0069ff",
-  textColor = "#ffffff",
-  branding = true,
+  color = "#b8956c",
+  textColor = "#0e0d0c",
+  branding = false,
 }: CalendlyBadgeProps) {
   useEffect(() => {
-    // Initialize badge widget when Calendly script is loaded
+    if (typeof window === "undefined") return;
+
+    let cancelled = false;
+    let attempts = 0;
+    let timer: number | undefined;
+
     const initBadge = () => {
-      if (window.Calendly) {
-        window.Calendly.initBadgeWidget({
-          url,
-          text,
-          color,
-          textColor,
-          branding,
-        });
-      }
+      if (cancelled || !window.Calendly) return false;
+      if (document.querySelector(".calendly-badge-widget")) return true;
+      window.Calendly.initBadgeWidget({
+        url,
+        text,
+        color,
+        textColor,
+        branding,
+      });
+      return true;
     };
 
-    // Check if Calendly is already loaded
-    if (window.Calendly) {
-      initBadge();
-    } else {
-      // Wait for script to load
-      window.addEventListener("calendly-loaded", initBadge);
-    }
+    const startPolling = () => {
+      if (timer) return;
+      if (initBadge()) return;
+      timer = window.setInterval(() => {
+        attempts += 1;
+        if (initBadge() || attempts > 50) {
+          if (timer) window.clearInterval(timer);
+          timer = undefined;
+        }
+      }, 200);
+    };
+
+    const maybeInit = () => {
+      const desktop = window.matchMedia("(min-width: 768px)").matches;
+      if (!desktop) return;
+      startPolling();
+    };
+
+    const mql = window.matchMedia("(min-width: 768px)");
+    maybeInit();
+    const onChange = () => maybeInit();
+    mql.addEventListener("change", onChange);
 
     return () => {
-      window.removeEventListener("calendly-loaded", initBadge);
+      cancelled = true;
+      if (timer) window.clearInterval(timer);
+      mql.removeEventListener("change", onChange);
     };
   }, [url, text, color, textColor, branding]);
 
-  return (
-    <>
-      <link
-        href="https://assets.calendly.com/assets/external/widget.css"
-        rel="stylesheet"
-      />
-      <Script
-        src="https://assets.calendly.com/assets/external/widget.js"
-        strategy="lazyOnload"
-        onLoad={() => {
-          if (window.Calendly) {
-            window.Calendly.initBadgeWidget({
-              url,
-              text,
-              color,
-              textColor,
-              branding,
-            });
-          }
-        }}
-      />
-    </>
-  );
+  return null;
 }
