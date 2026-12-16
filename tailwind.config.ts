@@ -17,11 +17,11 @@ const config = {
         champagne: {
           DEFAULT: "#b8956c",
           light: "#d4bc9a",
-          dark: "#8f734f",
+          dark: "#7a6142",
         },
         stone: {
-          DEFAULT: "#8a847a",
-          light: "#b5aea3",
+          DEFAULT: "#5c574f",
+          light: "#8a847a",
         },
       },
       fontFamily: {

@@ -41,7 +41,7 @@ export default function Footer() {
               <br />
               {nap.city}, {nap.state} {nap.zip}
             </address>
-            <p className="text-stone-light text-xs tracking-wide">
+            <p className="text-bone/70 text-xs tracking-wide">
               {nap.brokerage}
             </p>
           </div>
@@ -118,7 +118,7 @@ export default function Footer() {
               {businessHours.map((row) => (
                 <li key={row.day} className="flex justify-between gap-4">
                   <span>{row.day}</span>
-                  <span className="text-stone-light">{row.label}</span>
+                  <span className="text-bone/65">{row.label}</span>
                 </li>
               ))}
             </ul>
@@ -163,9 +163,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <MlsDisclaimer className="mt-12 text-bone/45 border-t border-white/10 pt-8" />
+        <MlsDisclaimer className="mt-12 text-bone/70 border-t border-white/10 pt-8" />
 
-        <div className="mt-8 flex flex-col sm:flex-row justify-between gap-4 text-xs text-bone/40 tracking-wide">
+        <div className="mt-8 flex flex-col sm:flex-row justify-between gap-4 text-xs text-bone/65 tracking-wide">
           <p>
             © {currentYear} {nap.shortName}. {nap.brokerage}. All rights
             reserved.

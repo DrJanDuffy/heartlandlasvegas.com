@@ -7,6 +7,7 @@ import {
   socialProfiles,
 } from "./contact";
 import { heartlandFaqs, heartlandSite } from "./heartland-site";
+import { photoForPath } from "./media";
 
 function openingHoursSpecification() {
   return businessHours
@@ -125,11 +126,6 @@ export function generateHeartlandWebSiteSchema() {
     description: heartlandSite.metaDescription,
     publisher: { "@id": `${SITE_URL}/#business` },
     about: { "@id": `${SITE_URL}/#person` },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/listings`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -176,6 +172,7 @@ export function generateHeartlandWebPageSchema({
   description: string;
 }) {
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
+  const photo = photoForPath(path);
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -187,7 +184,8 @@ export function generateHeartlandWebPageSchema({
     about: { "@id": `${SITE_URL}/#person` },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/images/luxury/hero-estate.jpg`,
+      url: `${SITE_URL}${photo.src}`,
+      caption: photo.alt,
     },
     speakable: {
       "@type": "SpeakableSpecification",

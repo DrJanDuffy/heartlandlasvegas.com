@@ -35,12 +35,16 @@ export function crumbsFromPath(pathname: string): Crumb[] {
   return items;
 }
 
+/**
+ * Solid ink strip under the fixed nav so breadcrumbs stay readable on
+ * hero pages and on light error/404 views.
+ */
 export default function AutoBreadcrumbs({ pathname }: { pathname: string }) {
   if (!pathname || pathname === "/") return null;
   const items = crumbsFromPath(pathname);
   return (
-    <div className="absolute top-0 left-0 right-0 z-30 pt-20 pointer-events-none">
-      <div className="container mx-auto px-4 pointer-events-auto">
+    <div className="bg-ink border-b border-white/10 pt-20">
+      <div className="container mx-auto px-4 py-2">
         <Breadcrumbs items={items} variant="onDark" />
       </div>
     </div>

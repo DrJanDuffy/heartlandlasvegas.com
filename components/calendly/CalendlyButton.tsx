@@ -16,13 +16,15 @@ export default function CalendlyButton({
   className = "btn-luxury-primary",
   children,
 }: CalendlyButtonProps) {
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (window.Calendly) {
-      window.Calendly.initPopupWidget({ url });
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
-    window.open(url, "_blank", "noopener,noreferrer");
+    if (!window.Calendly) {
+      return;
+    }
+    e.preventDefault();
+    window.Calendly.initPopupWidget({ url });
   };
 
   return (

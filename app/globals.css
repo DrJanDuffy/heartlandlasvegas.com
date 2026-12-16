@@ -9,7 +9,9 @@
   --bone-warm: #efece6;
   --champagne: #b8956c;
   --champagne-light: #d4bc9a;
-  --stone: #8a847a;
+  --champagne-dark: #7a6142;
+  --stone: #5c574f;
+  --stone-light: #8a847a;
   --paper: #fafaf8;
 }
 
@@ -83,7 +85,7 @@
   }
 
   .luxury-eyebrow {
-    @apply font-sans text-[0.7rem] uppercase tracking-[0.28em] text-champagne;
+    @apply font-sans text-[0.7rem] uppercase tracking-[0.28em] text-champagne-dark;
   }
 
   .btn-luxury-primary {
@@ -96,6 +98,13 @@
 
   .btn-luxury-outline {
     @apply inline-flex items-center justify-center min-h-[48px] px-8 py-3 border border-ink/20 text-ink font-sans text-sm font-semibold tracking-wide transition-colors duration-300 hover:border-champagne hover:text-champagne-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2;
+  }
+}
+
+/* Calendly floating badge — hide on mobile so it does not cover MobileStickyCTA */
+@media (max-width: 767px) {
+  .calendly-badge-widget {
+    display: none !important;
   }
 }
 
