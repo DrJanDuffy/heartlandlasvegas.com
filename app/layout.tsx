@@ -10,14 +10,13 @@ import SchemaScript from "@/components/SchemaScript";
 import MobileStickyCTA from "@/components/layouts/MobileStickyCTA";
 import InnerPageChrome from "@/components/layouts/InnerPageChrome";
 import CalendlyBadge from "@/components/calendly/CalendlyBadge";
-import { absoluteUrl } from "@/lib/seo";
-import { photos } from "@/lib/media";
 import { nap, realscout, resolveSiteUrl } from "@/lib/contact";
 import { calendlyEvents } from "@/lib/calendly-config";
 import { heartlandSite } from "@/lib/heartland-site";
 import {
   generateHeartlandLocalBusinessSchema,
   generateHeartlandPersonSchema,
+  generateHeartlandPlaceSchema,
   generateHeartlandWebSiteSchema,
 } from "@/lib/heartland-schema";
 import { Analytics } from "@vercel/analytics/react";
@@ -38,37 +37,27 @@ const sans = Outfit({
 
 export async function generateMetadata(): Promise<Metadata> {
   const domain = (await headers()).get("x-domain") || "";
-  const pathname = (await headers()).get("x-pathname") || "/";
   const siteUrl = resolveSiteUrl(domain);
-  const canonical = absoluteUrl(pathname, domain);
+  const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
   return {
     metadataBase: new URL(siteUrl),
-    title: heartlandSite.title,
-    description: heartlandSite.metaDescription,
-    keywords: [...heartlandSite.keywords],
+    title: {
+      default: heartlandSite.title,
+      template: "%s",
+    },
     authors: [{ name: nap.shortName }],
     creator: nap.shortName,
     robots: { index: true, follow: true },
-    alternates: { canonical },
+    ...(googleVerification
+      ? { verification: { google: googleVerification } }
+      : {}),
     openGraph: {
       type: "website",
-      url: canonical,
       locale: "en_US",
-      siteName: "Heartland Cottages at Tule Springs",
-      title: heartlandSite.title,
-      description: heartlandSite.metaDescription,
-      images: [
-        {
-          url: absoluteUrl(photos.homeHero.src, domain),
-          alt: photos.homeHero.alt,
-        },
-      ],
+      siteName: "Heartland Cottages at Tule Springs · North Las Vegas, NV",
     },
     twitter: {
       card: "summary_large_image",
-      title: heartlandSite.title,
-      description: heartlandSite.metaDescription,
-      images: [absoluteUrl(photos.homeHero.src, domain)],
     },
   };
 }
@@ -77,6 +66,7 @@ const siteSchemas = [
   generateHeartlandLocalBusinessSchema(),
   generateHeartlandPersonSchema(),
   generateHeartlandWebSiteSchema(),
+  generateHeartlandPlaceSchema(),
 ];
 
 export default function RootLayout({

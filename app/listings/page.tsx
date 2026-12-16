@@ -1,48 +1,23 @@
-import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import HeartlandContentSection from "@/components/heartland/HeartlandContentSection";
 import { photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/listings",
-  title: `Homes for Sale Near Heartland Cottages | Dr. Jan Duffy`,
-  description:
-    "Search MLS homes for sale near Heartland Cottages at Tule Springs with Dr. Jan Duffy — compare resale inventory while you tour D.R. Horton models.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/listings");
+
+const pageSeo = getHeartlandPageSeo("/listings");
 
 export default function ListingsPage() {
-  const title =
-    "Homes for sale near Heartland Cottages — search with Dr. Jan Duffy";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/listings",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="listings-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Homes for Sale", path: "/listings" },
-        ])}
-        id="listings-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="Live MLS inventory for North Las Vegas and the Tule Springs area. Builder inventory for new Cottages plans is separate — Dr. Jan Duffy helps you compare both paths to find the right home."
         photo={photos.homeHero}
       />
@@ -79,6 +54,8 @@ export default function ListingsPage() {
         inlineEvent="showing"
         popupEvent="marketStrategy"
       />
+
+      <HeartlandPageSeoBundle path="/listings" />
     </main>
   );
 }

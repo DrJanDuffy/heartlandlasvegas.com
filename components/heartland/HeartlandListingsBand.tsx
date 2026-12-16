@@ -12,7 +12,7 @@ export default function HeartlandListingsBand({
 }: HeartlandListingsBandProps) {
   return (
     <section
-      className="bg-bone-warm border-b border-ink/5 py-12 md:py-16"
+      className="heartland-section bg-bone-warm border-b border-ink/5 py-12 md:py-16"
       aria-labelledby="heartland-listings-heading"
     >
       <div className="container mx-auto px-4">

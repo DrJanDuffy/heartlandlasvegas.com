@@ -1,50 +1,27 @@
 import CalendlyWidget from "@/components/calendly/CalendlyWidget";
 import CalendlyButton from "@/components/calendly/CalendlyButton";
 import { LeadCaptureForm } from "@/components/forms/LeadCaptureForm";
-import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import { heartlandSite } from "@/lib/heartland-site";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import { calendlyEvents } from "@/lib/calendly-config";
 import { LEAD_SOURCE, maps, nap, hoursSummary } from "@/lib/contact";
 import { photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/contact",
-  title: `Contact Dr. Jan Duffy | Heartland Cottages Home Search`,
-  description:
-    "Contact Dr. Jan Duffy to find a home at Heartland Cottages — message form plus Calendly for showings, buyer consultations, and market strategy calls.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/contact");
+
+const pageSeo = getHeartlandPageSeo("/contact");
 
 export default function ContactPage() {
-  const title = "Contact Dr. Jan Duffy about Heartland Cottages";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/contact",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="contact-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ])}
-        id="contact-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="Request Heartland Cottages tour times, ask about the 1550/1700/1865 plans, or start a resale search near Tule Springs. Dr. Jan Duffy answers through the form and Calendly — no public phone queue on this site yet."
         photo={photos.office}
       />
@@ -54,7 +31,7 @@ export default function ContactPage() {
         intro="Send a message about a specific MLS listing or Cottages plan — the RealScout feed below is the same inventory Dr. Jan Duffy uses in consultations."
       />
 
-      <section className="py-16 md:py-24 bg-bone">
+      <section className="heartland-section py-16 md:py-24 bg-bone">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
@@ -124,6 +101,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <HeartlandPageSeoBundle path="/contact" />
     </main>
   );
 }

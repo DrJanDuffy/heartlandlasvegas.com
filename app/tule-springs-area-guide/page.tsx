@@ -1,49 +1,25 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import SisterLinks from "@/components/heartland/SisterLinks";
 import { gitBackupUrl, photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/tule-springs-area-guide",
-  title: `Tule Springs Area Guide | Heartland Cottages | Dr. Jan Duffy`,
-  description:
-    "Tule Springs area guide for Heartland Cottages buyers — parks, open space, and commute anchors with Dr. Jan Duffy’s home-search support.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/tule-springs-area-guide");
+
+const pageSeo = getHeartlandPageSeo("/tule-springs-area-guide");
 
 export default function TuleSpringsAreaGuidePage() {
-  const title = "Tule Springs area guide for Heartland Cottages buyers";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/tule-springs-area-guide",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="area-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Tule Springs Area", path: "/tule-springs-area-guide" },
-        ])}
-        id="area-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="Heartland Cottages sits in the Tule Springs corridor of North Las Vegas — desert open space to the north and west, with ties to US-95 and the 215 Beltway. Dr. Jan Duffy helps you match commute and lifestyle notes to the right plan and lot."
         photo={photos.aliante}
       />
@@ -53,7 +29,7 @@ export default function TuleSpringsAreaGuidePage() {
         intro="Explore MLS inventory near Heartland Cottages while you learn the parks and commute anchors that shape daily life here."
       />
 
-      <section className="py-16 md:py-24 bg-bone">
+      <section className="heartland-section py-16 md:py-24 bg-bone">
         <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-2 items-center mb-16">
             <div>
@@ -153,6 +129,11 @@ export default function TuleSpringsAreaGuidePage() {
       />
 
       <SisterLinks />
+
+      <HeartlandPageSeoBundle
+        path="/tule-springs-area-guide"
+        showPartnerLinks={false}
+      />
     </main>
   );
 }

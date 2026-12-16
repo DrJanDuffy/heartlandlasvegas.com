@@ -14,6 +14,9 @@ export async function GET() {
 - MLS search: RealScout office listings on every page (agent id QWdlbnQtMjI1MDUw)
 - Calendly: https://calendly.com/drjanduffy/showing · /buyer-consultation-30-min · /15min
 - Sister sites: villagestulesprings.com, homesintulesprings.com
+- Sitemap: ${SITE_URL}/sitemap.xml (for Google Search Console / indexing)
+- Robots: ${SITE_URL}/robots.txt
+- Each page ends with: related internal links (hub-and-spoke), GEO summary, and page-specific FAQ answers (AEO)
 
 ## Key pages
 

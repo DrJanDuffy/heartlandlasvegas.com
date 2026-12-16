@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { slugifyHeading } from "@/lib/heartland-page-seo";
 import { gitBackupUrl, type SitePhoto } from "@/lib/media";
 
 type HeartlandContentSectionProps = {
@@ -27,6 +28,7 @@ export default function HeartlandContentSection({
   tone = "bone",
 }: HeartlandContentSectionProps) {
   const HeadingTag = headingLevel;
+  const sectionDomId = id ?? `section-${slugifyHeading(heading)}`;
   const toneClass =
     tone === "ink"
       ? "bg-ink text-bone"
@@ -42,8 +44,8 @@ export default function HeartlandContentSection({
   if (!photo) {
     return (
       <section
-        id={id}
-        className={`py-14 md:py-20 ${toneClass} ${className}`.trim()}
+        id={sectionDomId}
+        className={`heartland-section py-14 md:py-20 ${toneClass} ${className}`.trim()}
       >
         <div className="container mx-auto px-4 max-w-3xl">
           {eyebrow ? (
@@ -66,8 +68,8 @@ export default function HeartlandContentSection({
   if (photoSide === "top") {
     return (
       <section
-        id={id}
-        className={`py-14 md:py-20 ${toneClass} ${className}`.trim()}
+        id={sectionDomId}
+        className={`heartland-section py-14 md:py-20 ${toneClass} ${className}`.trim()}
       >
         <div className="container mx-auto px-4">
           <div className="relative mb-8 aspect-[21/9] overflow-hidden bg-ink-soft">
@@ -102,8 +104,8 @@ export default function HeartlandContentSection({
 
   return (
     <section
-      id={id}
-      className={`py-14 md:py-20 ${toneClass} ${className}`.trim()}
+      id={sectionDomId}
+      className={`heartland-section py-14 md:py-20 ${toneClass} ${className}`.trim()}
     >
       <div className="container mx-auto px-4">
         <div

@@ -1,25 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { pageMetadata } from "@/lib/seo";
-import { floorPlans, heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import { floorPlans } from "@/lib/heartland-site";
+import { generateHeartlandFloorPlanItemListSchema } from "@/lib/heartland-schema";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import { gitBackupUrl, photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/floor-plans",
-  title: `Heartland Cottages Floor Plans (1550, 1700, 1865) | Dr. Jan Duffy`,
-  description:
-    "Compare D.R. Horton Heartland Cottages 1550, 1700, and 1865 plans with Dr. Jan Duffy — layout facts from builder materials, then search nearby MLS homes.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/floor-plans");
+
+const pageSeo = getHeartlandPageSeo("/floor-plans");
+const planListSchema = generateHeartlandFloorPlanItemListSchema();
 
 const planPhotos = [
   photos.buyers,
@@ -28,27 +24,10 @@ const planPhotos = [
 ] as const;
 
 export default function FloorPlansPage() {
-  const title = "Heartland Cottages floor plans: 1550, 1700, and 1865";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/floor-plans",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="floor-plans-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Floor Plans", path: "/floor-plans" },
-        ])}
-        id="floor-plans-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="Dr. Jan Duffy helps you compare the three core two-story Cottages plans so bedroom count, loft use, and garage orientation fit your daily routine — then she pairs each plan with current Heartland-area MLS options."
         photo={photos.buyers}
       />
@@ -58,7 +37,7 @@ export default function FloorPlansPage() {
         intro="If a Cottages plan is close but not exact, search live MLS homes near Heartland Cottages with the same agent who will register you at the models."
       />
 
-      <section className="py-16 md:py-24 bg-bone">
+      <section className="heartland-section py-16 md:py-24 bg-bone">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="mx-auto mb-12 max-w-3xl text-center">
             <p className="luxury-eyebrow mb-4">Plan comparison</p>
@@ -141,6 +120,11 @@ export default function FloorPlansPage() {
         intro="Book a showing for model walk-throughs, or start with a buyer consultation to rank the 1550, 1700, and 1865 against your budget."
         inlineEvent="showing"
         popupEvent="buyerConsultation"
+      />
+
+      <HeartlandPageSeoBundle
+        path="/floor-plans"
+        extraSchemas={[planListSchema]}
       />
     </main>
   );
