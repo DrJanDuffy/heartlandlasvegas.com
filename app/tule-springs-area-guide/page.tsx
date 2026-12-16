@@ -130,7 +130,10 @@ export default function TuleSpringsAreaGuidePage() {
 
       <SisterLinks />
 
-      <HeartlandPageSeoBundle path="/tule-springs-area-guide" />
+      <HeartlandPageSeoBundle
+        path="/tule-springs-area-guide"
+        showPartnerLinks={false}
+      />
     </main>
   );
 }

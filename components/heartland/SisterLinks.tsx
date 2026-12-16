@@ -2,7 +2,7 @@ import { sisterLinks } from "@/lib/heartland-site";
 
 export default function SisterLinks() {
   return (
-    <section className="py-16 md:py-20 bg-ink border-y border-white/10">
+    <section className="heartland-section py-16 md:py-20 bg-ink border-y border-white/10">
       <div className="container mx-auto px-4 max-w-3xl text-center">
         <p className="luxury-eyebrow mb-4 text-champagne-light">
           Nearby resources

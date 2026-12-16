@@ -24,7 +24,7 @@ export default function HeartlandScheduleBand({
 
   return (
     <section
-      className={`py-16 md:py-20 ${isInk ? "bg-ink text-bone" : "bg-bone text-ink"}`}
+      className={`heartland-section py-16 md:py-20 ${isInk ? "bg-ink text-bone" : "bg-bone text-ink"}`}
       aria-labelledby="heartland-schedule-heading"
     >
       <div className="container mx-auto px-4">

@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite, floorPlans } from "@/lib/heartland-site";
-import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+import { heartlandPageMetadata, getHeartlandPageSeo } from "@/lib/heartland-page-seo";
+import { floorPlans, heartlandSite } from "@/lib/heartland-site";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import CtaButtons from "@/components/heartland/CtaButtons";
 import RealScoutEmbed from "@/components/heartland/RealScoutEmbed";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
@@ -16,12 +11,9 @@ import SisterLinks from "@/components/heartland/SisterLinks";
 import { gitBackupUrl, photos } from "@/lib/media";
 import { nap } from "@/lib/contact";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/",
-  title: heartlandSite.title,
-  description: heartlandSite.metaDescription,
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/");
+
+const homeSeo = getHeartlandPageSeo("/");
 
 const planPhotos = [
   photos.luxuryPool,
@@ -30,21 +22,9 @@ const planPhotos = [
 ] as const;
 
 export default function HomePage() {
-  const webpageSchema = generateHeartlandWebPageSchema({
-    path: "/",
-    name: heartlandSite.h1,
-    description: heartlandSite.metaDescription,
-  });
-  const breadcrumbSchema = generateHeartlandBreadcrumbSchema([
-    { name: "Home", path: "/" },
-  ]);
-
   return (
     <main id="main-content">
-      <SchemaScript schema={webpageSchema} id="home-webpage-schema" />
-      <SchemaScript schema={breadcrumbSchema} id="home-breadcrumb-schema" />
-
-      <section className="relative min-h-[100dvh] overflow-hidden bg-ink text-bone">
+      <section className="relative min-h-[100dvh] overflow-hidden bg-ink text-bone heartland-section">
         <Image
           src={gitBackupUrl(photos.homeHero.src)}
           alt={photos.homeHero.alt}
@@ -63,7 +43,7 @@ export default function HomePage() {
               {nap.shortName} · {nap.license}
             </p>
             <h1 className="font-display text-display-xl font-medium text-bone mb-6">
-              {heartlandSite.h1}
+              {homeSeo.h1}
             </h1>
             <p className="max-w-xl text-lg md:text-xl font-light text-bone/80 mb-10 leading-relaxed">
               {heartlandSite.heroSubheadline}
@@ -81,7 +61,7 @@ export default function HomePage() {
         intro="Dr. Jan Duffy’s RealScout office listings for North Las Vegas and Tule Springs — use this MLS feed while you shortlist Heartland Cottages plans."
       />
 
-      <section className="relative bg-bone py-20 md:py-28">
+      <section className="heartland-section relative bg-bone py-20 md:py-28">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-14 max-w-2xl text-center">
             <div className="luxury-rule mx-auto mb-6" aria-hidden="true" />
@@ -143,7 +123,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-ink text-bone">
+      <section className="heartland-section relative overflow-hidden bg-ink text-bone">
         <div className="grid lg:grid-cols-2 min-h-[70vh]">
           <div className="relative min-h-[320px] lg:min-h-full">
             <Image
@@ -188,6 +168,8 @@ export default function HomePage() {
       />
 
       <SisterLinks />
+
+      <HeartlandPageSeoBundle path="/" showPartnerLinks={false} />
     </main>
   );
 }

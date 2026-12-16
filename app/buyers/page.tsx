@@ -1,25 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import { generateHeartlandHowToSchema } from "@/lib/heartland-schema";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import { gitBackupUrl, photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/buyers",
-  title: `Heartland Cottages Buyer Guide | Dr. Jan Duffy`,
-  description:
-    "Step-by-step buyer guide for finding a home at D.R. Horton Heartland Cottages — financing, inspections, closing, and MLS backup search with Dr. Jan Duffy.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/buyers");
+
+const pageSeo = getHeartlandPageSeo("/buyers");
 
 const steps = [
   {
@@ -48,28 +42,16 @@ const steps = [
   },
 ];
 
+const howToSchema = generateHeartlandHowToSchema(
+  steps.map((s) => ({ name: s.title, text: s.body })),
+  "/buyers",
+);
+
 export default function BuyersPage() {
-  const title = "Heartland Cottages buyer guide with Dr. Jan Duffy";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/buyers",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="buyers-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Buyer Guide", path: "/buyers" },
-        ])}
-        id="buyers-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="A focused checklist for buyers finding a home at D.R. Horton Heartland Cottages — not a generic valley-wide packet. Each step keeps Dr. Jan Duffy on your side of the builder table."
         photo={photos.buyers}
       />
@@ -79,7 +61,7 @@ export default function BuyersPage() {
         intro="Keep a live Tule Springs / North Las Vegas search open so Heartland Cottages is compared to real resale inventory, not just marketing renders."
       />
 
-      <section className="py-16 md:py-24 bg-bone">
+      <section className="heartland-section py-16 md:py-24 bg-bone">
         <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-start">
             <div>
@@ -129,6 +111,11 @@ export default function BuyersPage() {
         intro="Start with a buyer consultation to map financing and plan fit, then schedule a Heartland showing when you are ready to walk the models."
         inlineEvent="buyerConsultation"
         popupEvent="showing"
+      />
+
+      <HeartlandPageSeoBundle
+        path="/buyers"
+        extraSchemas={[howToSchema]}
       />
     </main>
   );

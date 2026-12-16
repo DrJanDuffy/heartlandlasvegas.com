@@ -35,6 +35,8 @@ export function pageMetadata({
     title,
     description,
     keywords,
+    authors: [{ name: nap.shortName }],
+    creator: nap.shortName,
     alternates: { canonical: url },
     robots,
     openGraph: {
