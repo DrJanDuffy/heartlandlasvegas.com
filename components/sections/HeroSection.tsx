@@ -3,21 +3,21 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { realscout } from "@/lib/contact";
-import { mediaUrl, photos } from "@/lib/media";
+import { realscout, nap } from "@/lib/contact";
+import { gitBackupUrl, photos } from "@/lib/media";
 
 const images = [
   {
-    src: mediaUrl(photos.homeHero.src),
+    src: gitBackupUrl(photos.homeHero.src),
     alt: photos.homeHero.alt,
   },
   {
-    src: mediaUrl(photos.henderson.src),
-    alt: photos.henderson.alt,
+    src: gitBackupUrl(photos.luxuryPool.src),
+    alt: photos.luxuryPool.alt,
   },
   {
-    src: mediaUrl(photos.summerlin.src),
-    alt: photos.summerlin.alt,
+    src: gitBackupUrl(photos.newConstruction.src),
+    alt: photos.newConstruction.alt,
   },
 ];
 
@@ -30,13 +30,13 @@ export default function HeroSection() {
 
     const intervalId = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % images.length);
-    }, 5000);
+    }, 6000);
     return () => clearInterval(intervalId);
   }, [prefersReducedMotion]);
 
   return (
     <section
-      className="relative w-full min-h-[100dvh] overflow-hidden"
+      className="relative w-full min-h-[100dvh] overflow-hidden bg-ink"
       aria-label="Home search"
     >
       <div className="absolute inset-0">
@@ -55,43 +55,32 @@ export default function HeroSection() {
               priority={index === 0}
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-black/40" />
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/50 to-ink/20"
+              aria-hidden="true"
+            />
           </div>
         ))}
       </div>
 
-      <div className="relative z-20 flex flex-col items-center justify-center min-h-[100dvh] px-4 text-center pt-20">
-        <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-          Find Your Next Home in
-          <br />
-          <span className="text-blue-400">Las Vegas &amp; Henderson</span>
+      <div className="relative z-20 flex flex-col items-start justify-end md:justify-center min-h-[100dvh] px-4 md:px-12 lg:px-16 pt-28 pb-16">
+        <p className="luxury-eyebrow mb-5 text-champagne-light animate-fade-in">
+          {nap.shortName} · Berkshire Hathaway HomeServices
+        </p>
+        <h1 className="font-display text-display-xl font-medium text-bone mb-6 max-w-3xl animate-fade-up">
+          Heartland Cottages at Tule Springs
         </h1>
-        <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl">
-          Search live MLS listings with Dr. Jan Duffy, Berkshire Hathaway
-          HomeServices Nevada Properties. Use the contact form or Calendly.
+        <p className="text-lg md:text-xl text-bone/80 mb-8 max-w-xl font-light leading-relaxed animate-fade-up">
+          Independent buyer representation for D.R. Horton new construction and
+          North Las Vegas resale search.
         </p>
 
-        <div className="realscout-wrapper mb-4">
+        <div className="realscout-wrapper mb-4 justify-start !px-0 w-full max-w-xl">
           <div
             dangerouslySetInnerHTML={{
               __html: `<realscout-simple-search agent-encoded-id="${realscout.agentEncodedId}"></realscout-simple-search>`,
             }}
           />
-        </div>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-6 text-white/90 text-sm">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold tabular-nums">500+</span>
-            <span>Transactions Closed</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-semibold">Since 2008</span>
-            <span>Serving Las Vegas</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-semibold tabular-nums">5.0★</span>
-            <span>Realtor.com (50 reviews)</span>
-          </div>
         </div>
       </div>
     </section>

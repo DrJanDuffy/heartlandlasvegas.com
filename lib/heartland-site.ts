@@ -6,20 +6,23 @@
 export const heartlandSite = {
   domain: "heartlandlasvegas.com",
   primaryKeyword: "Heartland Cottages at Tule Springs homes",
-  title: "Heartland Cottages at Tule Springs Homes | Dr. Jan Duffy",
-  h1: "Heartland Cottages at Tule Springs: New-Home Tours & Buyer Guidance",
+  title:
+    "Find a Home at Heartland Cottages | Dr. Jan Duffy REALTOR®",
+  h1: "Find Your Home at Heartland Cottages with Dr. Jan Duffy",
   metaDescription:
-    "Compare D.R. Horton Heartland Cottages plans (1550, 1700, 1865), tour model homes in Tule Springs North Las Vegas, and get independent buyer representation with Dr. Jan Duffy.",
+    "Dr. Jan Duffy helps buyers find a home at D.R. Horton Heartland Cottages in Tule Springs — compare 1550, 1700, and 1865 plans, tour models, and search nearby MLS listings with independent representation.",
   heroSubheadline:
-    "Focused guidance on D.R. Horton Cottages floor plans, model tours, and the new-construction contract path — not a generic valley-wide search site.",
+    "Independent REALTOR® guidance to compare Cottages plans, tour models, and secure the right Heartland home — builder sales teams represent the builder; Dr. Jan Duffy represents you.",
   keywords: [
     "Heartland Cottages at Tule Springs homes",
+    "find a home at Heartland Cottages",
     "Heartland Cottages 1550 plan",
     "Heartland Cottages 1700 plan",
     "Heartland Cottages 1865 plan",
     "Heartland Cottages model home tours",
     "D.R. Horton Tule Springs",
     "new construction North Las Vegas",
+    "Dr. Jan Duffy Heartland Cottages",
   ],
   builderSalesOffice:
     "358 Tiffany Springs Ave., North Las Vegas, NV 89084 (D.R. Horton Heartland Cottages sales office — confirm hours on drhorton.com before you drive)",
@@ -120,6 +123,11 @@ export const sitemapPaths = navLinks.map((link) => link.href);
 
 export const heartlandFaqs = [
   {
+    question: "How does Dr. Jan Duffy help me find a home at Heartland Cottages?",
+    answer:
+      "Dr. Jan Duffy provides independent buyer representation: she registers you on the first model visit, compares the 1550, 1700, and 1865 Cottages plans to your daily needs, reviews builder contracts and options, and runs a parallel MLS search near Tule Springs so new construction is not your only path.",
+  },
+  {
     question: "What is Heartland Cottages at Tule Springs?",
     answer:
       "Heartland Cottages is a D.R. Horton new-home community in the Tule Springs area of North Las Vegas. The Cottages line focuses on two-story plans roughly between 1,550 and 1,865 square feet with three or four bedrooms, 2.5 baths, and two-car garages, per builder materials.",
@@ -127,7 +135,7 @@ export const heartlandFaqs = [
   {
     question: "Which Heartland Cottages floor plans should I compare first?",
     answer:
-      "Most buyers start with the 1550 (three-bedroom), 1700 (four-bedroom), and 1865 (four-bedroom, largest of the three) plans. Walk the models back-to-back with your own measurements and storage needs — published square footage is approximate.",
+      "Most buyers start with the 1550 (three-bedroom), 1700 (four-bedroom), and 1865 (four-bedroom, largest of the three) plans. Walk the models back-to-back with Dr. Jan Duffy using your own measurements and storage needs — published square footage is approximate.",
   },
   {
     question: "Do I pay Dr. Jan Duffy to represent me on a D.R. Horton purchase?",
@@ -137,7 +145,7 @@ export const heartlandFaqs = [
   {
     question: "Where are the Heartland Cottages model homes?",
     answer:
-      "D.R. Horton publishes the Heartland Cottages sales office at 358 Tiffany Springs Ave., North Las Vegas, NV 89084. Confirm model hours and which plans are on display on drhorton.com before you drive.",
+      "D.R. Horton publishes the Heartland Cottages sales office at 358 Tiffany Springs Ave., North Las Vegas, NV 89084. Confirm model hours and which plans are on display on drhorton.com before you drive, then book a showing or tour debrief with Dr. Jan Duffy.",
   },
   {
     question: "How do I check schools for a specific lot?",
@@ -147,6 +155,6 @@ export const heartlandFaqs = [
   {
     question: "Can I search resale homes near Heartland Cottages?",
     answer:
-      "Yes. Use the MLS search on this site for North Las Vegas and Tule Springs-area resale inventory, or visit our sister resource villagestulesprings.com for Villages at Tule Springs resale context.",
+      "Yes. Use the RealScout MLS search on this site for North Las Vegas and Tule Springs-area resale inventory with Dr. Jan Duffy, or visit sister resource villagestulesprings.com for Villages at Tule Springs resale context.",
   },
 ] as const;

@@ -21,7 +21,7 @@ export const defaultReviews: Review[] = [
     location: "Las Vegas, NV",
     rating: 5,
     text: "Dr. Duffy made our home buying experience seamless. Her knowledge of the Las Vegas market is unmatched, and she guided us through every step with professionalism and care.",
-    image: "/Image/person1.jpeg",
+    image: "/images/testimonials/client-01.jpg",
     date: "2025-11-15",
   },
   {
@@ -30,7 +30,7 @@ export const defaultReviews: Review[] = [
     location: "Henderson, NV",
     rating: 5,
     text: "We couldn't be happier with our new home! The entire process was smooth, and Dr. Duffy's attention to detail and negotiation skills saved us thousands. Highly recommend!",
-    image: "/Image/person_2-min.jpg",
+    image: "/images/testimonials/client-02.jpg",
     date: "2025-10-22",
   },
   {
@@ -39,7 +39,7 @@ export const defaultReviews: Review[] = [
     location: "Summerlin, NV",
     rating: 5,
     text: "As first-time homebuyers, we were nervous about the process. Dr. Duffy patiently explained everything and helped us find the perfect home in our budget. Thank you!",
-    image: "/Image/person_4-min.jpg",
+    image: "/images/testimonials/client-03.jpg",
     date: "2025-09-08",
   },
 ];
@@ -63,54 +63,55 @@ export default function ReviewsSection({
 }: ReviewsSectionProps) {
   return (
     <section
-      className={`py-16 md:py-24 bg-slate-50 ${className}`}
+      className={`py-16 md:py-24 bg-bone ${className}`}
       aria-labelledby={showHeading ? "reviews-heading" : undefined}
       aria-label={showHeading ? undefined : "Google reviews"}
     >
       <div className="container mx-auto px-4">
         {showHeading ? (
           <div className="text-center mb-12">
+            <div className="luxury-rule mx-auto mb-6" aria-hidden="true" />
             <h2
               id="reviews-heading"
-              className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4"
+              className="font-display text-display-lg text-ink mb-4"
             >
               {title}
             </h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+            <p className="text-lg text-stone max-w-3xl mx-auto">
               {subtitle}
             </p>
           </div>
         ) : null}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
           {reviews.map((review) => (
             <article
               key={review.id}
-              className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow"
+              className="border-t border-champagne/40 pt-6"
             >
               <div className="flex items-center mb-4">
-                <div className="relative w-16 h-16 rounded-full overflow-hidden mr-4 flex-shrink-0">
+                <div className="relative w-14 h-14 overflow-hidden mr-4 flex-shrink-0">
                   {review.image ? (
                     <Image
                       src={review.image}
                       alt=""
                       fill
                       className="object-cover"
-                      sizes="64px"
+                      sizes="56px"
                     />
                   ) : (
-                    <div className="w-full h-full bg-slate-200 flex items-center justify-center">
-                      <span className="text-slate-400 text-sm">
+                    <div className="w-full h-full bg-bone-warm flex items-center justify-center">
+                      <span className="text-stone text-sm font-display text-xl">
                         {review.name[0]}
                       </span>
                     </div>
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-bold text-slate-900 truncate">
+                  <h3 className="font-display text-xl text-ink truncate">
                     {review.name}
                   </h3>
-                  <p className="text-sm text-slate-600">{review.location}</p>
+                  <p className="text-sm text-stone">{review.location}</p>
                 </div>
               </div>
 
@@ -121,10 +122,10 @@ export default function ReviewsSection({
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
-                    className={`h-5 w-5 ${
+                    className={`h-4 w-4 ${
                       i < review.rating
-                        ? "text-yellow-400 fill-yellow-400"
-                        : "text-slate-300"
+                        ? "text-champagne fill-champagne"
+                        : "text-stone-light"
                     }`}
                     aria-hidden="true"
                   />
@@ -133,10 +134,10 @@ export default function ReviewsSection({
 
               <div className="relative">
                 <Quote
-                  className="absolute -top-2 -left-2 h-8 w-8 text-blue-100"
+                  className="absolute -top-2 -left-2 h-7 w-7 text-champagne/25"
                   aria-hidden="true"
                 />
-                <p className="text-slate-700 relative z-10 pl-4">
+                <p className="text-ink/80 relative z-10 pl-4 leading-relaxed">
                   {review.text}
                 </p>
               </div>
@@ -149,11 +150,11 @@ export default function ReviewsSection({
             href={googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold min-h-[44px]"
+            className="inline-flex items-center gap-2 text-champagne-dark hover:text-ink font-semibold min-h-[44px] tracking-wide transition-colors"
           >
             View Google Reviews
             <Star
-              className="h-5 w-5 fill-yellow-400 text-yellow-400"
+              className="h-4 w-4 fill-champagne text-champagne"
               aria-hidden="true"
             />
           </a>

@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 import { heartlandSite } from "@/lib/heartland-site";
-import CtaButtons from "@/components/heartland/CtaButtons";
+import {
+  generateHeartlandBreadcrumbSchema,
+  generateHeartlandWebPageSchema,
+} from "@/lib/heartland-schema";
+import SchemaScript from "@/components/SchemaScript";
+import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
+import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
+import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
+import { gitBackupUrl, photos } from "@/lib/media";
 
 export const metadata: Metadata = pageMetadata({
   path: "/buyers",
   title: `Heartland Cottages Buyer Guide | Dr. Jan Duffy`,
   description:
-    "Step-by-step buyer guide for D.R. Horton Heartland Cottages at Tule Springs — financing, inspections, and closing timeline.",
+    "Step-by-step buyer guide for finding a home at D.R. Horton Heartland Cottages — financing, inspections, closing, and MLS backup search with Dr. Jan Duffy.",
   keywords: [...heartlandSite.keywords],
 });
 
@@ -40,43 +49,87 @@ const steps = [
 ];
 
 export default function BuyersPage() {
+  const title = "Heartland Cottages buyer guide with Dr. Jan Duffy";
   return (
-    <main id="main-content" className="py-12 md:py-16">
-      <div className="container mx-auto px-4 max-w-3xl">
-        <h1 className="text-4xl font-bold text-slate-900 mb-4">
-          Heartland Cottages buyer guide
-        </h1>
-        <p className="text-lg text-slate-600 mb-10">
-          A focused checklist for new-construction buyers at D.R. Horton
-          Heartland Cottages — not a generic valley-wide buyer packet.
-        </p>
-        <ol className="space-y-6">
-          {steps.map((step, index) => (
-            <li key={step.title} className="flex gap-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white font-bold">
-                {index + 1}
-              </span>
-              <div>
-                <h2 className="text-xl font-bold text-slate-900">
-                  {step.title}
-                </h2>
-                <p className="text-slate-600 mt-1">{step.body}</p>
+    <main id="main-content">
+      <SchemaScript
+        schema={generateHeartlandWebPageSchema({
+          path: "/buyers",
+          name: title,
+          description: String(metadata.description),
+        })}
+        id="buyers-webpage"
+      />
+      <SchemaScript
+        schema={generateHeartlandBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Buyer Guide", path: "/buyers" },
+        ])}
+        id="buyers-breadcrumb"
+      />
+
+      <HeartlandPageHero
+        title={title}
+        subtitle="A focused checklist for buyers finding a home at D.R. Horton Heartland Cottages — not a generic valley-wide packet. Each step keeps Dr. Jan Duffy on your side of the builder table."
+        photo={photos.buyers}
+      />
+
+      <HeartlandListingsBand
+        heading="MLS backup search while you buy new"
+        intro="Keep a live Tule Springs / North Las Vegas search open so Heartland Cottages is compared to real resale inventory, not just marketing renders."
+      />
+
+      <section className="py-16 md:py-24 bg-bone">
+        <div className="container mx-auto px-4">
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-start">
+            <div>
+              <p className="luxury-eyebrow mb-4">Buyer path</p>
+              <h2 className="font-display text-display-md text-ink mb-8">
+                Six steps to find the right Heartland home
+              </h2>
+              <ol className="space-y-6">
+                {steps.map((step, index) => (
+                  <li key={step.title} className="flex gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-champagne text-ink font-display text-lg">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-xl text-ink mb-1">
+                        {step.title}
+                      </h3>
+                      <p className="text-stone leading-relaxed">{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Link href="/floor-plans" className="btn-luxury-outline">
+                  Floor plans
+                </Link>
+                <Link href="/new-construction" className="btn-luxury-primary">
+                  Agent + builder FAQ
+                </Link>
               </div>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Link href="/floor-plans" className="text-blue-700 font-semibold">
-            Floor plans →
-          </Link>
-          <Link href="/new-construction" className="text-blue-700 font-semibold">
-            Agent + builder FAQ →
-          </Link>
+            </div>
+            <div className="relative aspect-[3/4] overflow-hidden bg-ink-soft">
+              <Image
+                src={gitBackupUrl(photos.consultation.src)}
+                alt={photos.consultation.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
+            </div>
+          </div>
         </div>
-        <div className="mt-12">
-          <CtaButtons variant="onLight" />
-        </div>
-      </div>
+      </section>
+
+      <HeartlandScheduleBand
+        heading="Book the next buyer step"
+        intro="Start with a buyer consultation to map financing and plan fit, then schedule a Heartland showing when you are ready to walk the models."
+        inlineEvent="buyerConsultation"
+        popupEvent="showing"
+      />
     </main>
   );
 }
