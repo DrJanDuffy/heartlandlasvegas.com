@@ -90,10 +90,10 @@ export default function HomePage() {
               Compare Heartland Cottages 1550, 1700, and 1865
             </h2>
             <p className="text-stone text-lg leading-relaxed">
-              Heartland Cottages focuses on two-story Express Series® plans from
-              about 1,550 to 1,865 sq. ft. Dr. Jan Duffy walks each layout with
-              you so bedroom count, loft use, and garage orientation match how
-              you live — not just what the brochure shows.
+              Heartland Cottages focuses on two-story Express Series® plans
+              from about 1,550 to 1,865 sq. ft. Dr. Jan Duffy walks each layout
+              with you so bedroom count, loft use, and garage orientation match
+              how you live — not just what the brochure shows.
             </p>
           </div>
 

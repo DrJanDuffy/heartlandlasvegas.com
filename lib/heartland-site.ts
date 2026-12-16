@@ -6,8 +6,7 @@
 export const heartlandSite = {
   domain: "heartlandlasvegas.com",
   primaryKeyword: "Heartland Cottages at Tule Springs homes",
-  title:
-    "Find a Home at Heartland Cottages | Dr. Jan Duffy REALTOR®",
+  title: "Find a Home at Heartland Cottages | Dr. Jan Duffy REALTOR®",
   h1: "Find Your Home at Heartland Cottages with Dr. Jan Duffy",
   metaDescription:
     "Dr. Jan Duffy helps buyers find a home at D.R. Horton Heartland Cottages in Tule Springs — compare 1550, 1700, and 1865 plans, tour models, and search nearby MLS listings with independent representation.",
@@ -123,7 +122,8 @@ export const sitemapPaths = navLinks.map((link) => link.href);
 
 export const heartlandFaqs = [
   {
-    question: "How does Dr. Jan Duffy help me find a home at Heartland Cottages?",
+    question:
+      "How does Dr. Jan Duffy help me find a home at Heartland Cottages?",
     answer:
       "Dr. Jan Duffy provides independent buyer representation: she registers you on the first model visit, compares the 1550, 1700, and 1865 Cottages plans to your daily needs, reviews builder contracts and options, and runs a parallel MLS search near Tule Springs so new construction is not your only path.",
   },
@@ -138,7 +138,8 @@ export const heartlandFaqs = [
       "Most buyers start with the 1550 (three-bedroom), 1700 (four-bedroom), and 1865 (four-bedroom, largest of the three) plans. Walk the models back-to-back with Dr. Jan Duffy using your own measurements and storage needs — published square footage is approximate.",
   },
   {
-    question: "Do I pay Dr. Jan Duffy to represent me on a D.R. Horton purchase?",
+    question:
+      "Do I pay Dr. Jan Duffy to represent me on a D.R. Horton purchase?",
     answer:
       "Buyer representation is typically paid from the transaction side that the builder and MLS rules allow — not an extra invoice to you at closing in most new-home cases. The important step is registering your agent on the first visit so representation stays intact.",
   },

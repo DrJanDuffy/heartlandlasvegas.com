@@ -65,9 +65,7 @@ export default function SecurityPolicyPage() {
               How to report a security issue
             </h2>
             <div className="bg-bone-warm border-l-4 border-champagne p-6 my-6">
-              <h3 className="font-semibold text-ink mb-3">
-                How to Report
-              </h3>
+              <h3 className="font-semibold text-ink mb-3">How to Report</h3>
               <ul className="space-y-2 text-stone">
                 <li>
                   <strong>Email:</strong>{" "}

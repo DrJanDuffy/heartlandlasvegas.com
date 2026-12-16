@@ -23,8 +23,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function TuleSpringsAreaGuidePage() {
-  const title =
-    "Tule Springs area guide for Heartland Cottages buyers";
+  const title = "Tule Springs area guide for Heartland Cottages buyers";
   return (
     <main id="main-content">
       <SchemaScript
@@ -73,8 +72,8 @@ export default function TuleSpringsAreaGuidePage() {
                   <h3 className="font-display text-xl text-ink mb-1">
                     Floyd Lamb Park at Tule Springs
                   </h3>
-                  Historic ranch, ponds, and picnic areas off Durango Drive (City
-                  of Las Vegas).
+                  Historic ranch, ponds, and picnic areas off Durango Drive
+                  (City of Las Vegas).
                 </li>
                 <li>
                   <h3 className="font-display text-xl text-ink mb-1">
@@ -129,8 +128,8 @@ export default function TuleSpringsAreaGuidePage() {
                   <h3 className="font-display text-xl text-ink mb-1">
                     Nellis AFB &amp; Craig Road corridor
                   </h3>
-                  Common employment anchors for north-valley buyers (confirm gate
-                  times separately).
+                  Common employment anchors for north-valley buyers (confirm
+                  gate times separately).
                 </li>
               </ul>
               <p className="mt-8">

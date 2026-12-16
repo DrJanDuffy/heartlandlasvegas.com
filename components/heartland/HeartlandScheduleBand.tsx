@@ -1,9 +1,6 @@
 import CalendlyWidget from "@/components/calendly/CalendlyWidget";
 import CalendlyButton from "@/components/calendly/CalendlyButton";
-import {
-  calendlyEvents,
-  type CalendlyEventKey,
-} from "@/lib/calendly-config";
+import { calendlyEvents, type CalendlyEventKey } from "@/lib/calendly-config";
 import { nap } from "@/lib/contact";
 
 type HeartlandScheduleBandProps = {
@@ -62,9 +59,7 @@ export default function HeartlandScheduleBand({
             <article
               key={event.key}
               className={`border p-6 flex flex-col h-full ${
-                isInk
-                  ? "border-white/15 bg-ink-soft"
-                  : "border-ink/10 bg-white"
+                isInk ? "border-white/15 bg-ink-soft" : "border-ink/10 bg-white"
               }`}
             >
               <p className="luxury-eyebrow mb-3 text-champagne">

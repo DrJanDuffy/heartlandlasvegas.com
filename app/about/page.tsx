@@ -78,9 +78,9 @@ export default function AboutPage() {
               <p className="text-stone text-lg leading-relaxed mb-4">
                 New-construction buyers get contract review, registration on the
                 builder log, and resale context for the Tule Springs corridor.
-                She ranks the 1550, 1700, and 1865 Cottages plans against how you
-                actually live — storage, loft use, and commute — not brochure
-                adjectives.
+                She ranks the 1550, 1700, and 1865 Cottages plans against how
+                you actually live — storage, loft use, and commute — not
+                brochure adjectives.
               </p>
               <h3 className="font-display text-2xl text-ink mb-3">
                 Office & hours

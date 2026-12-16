@@ -121,8 +121,9 @@ export default function FloorPlansPage() {
           </div>
 
           <p className="mt-12 text-sm text-stone text-center">
-            Larger multi-gen plans may also exist in the broader Heartland master
-            plan. This page covers the 1550, 1700, and 1865 Cottages series only.
+            Larger multi-gen plans may also exist in the broader Heartland
+            master plan. This page covers the 1550, 1700, and 1865 Cottages
+            series only.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link href="/model-home-tours" className="btn-luxury-outline">

@@ -24,10 +24,7 @@ export default function FaqPage() {
   const title = "Heartland Cottages FAQ — answered by Dr. Jan Duffy’s desk";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandFaqSchema()}
-        id="faq-schema"
-      />
+      <SchemaScript schema={generateHeartlandFaqSchema()} id="faq-schema" />
       <SchemaScript
         schema={generateHeartlandWebPageSchema({
           path: "/faq",

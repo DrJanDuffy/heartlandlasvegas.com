@@ -109,9 +109,9 @@ export default function NewConstructionPage() {
           </h2>
           <p className="text-bone/75 text-lg leading-relaxed">
             Buyer agent compensation typically flows through the transaction per
-            MLS and builder cooperation rules — not a separate bill at closing in
-            most new-home purchases. Ask for the current compensation disclosure
-            for your specific Heartland Cottages contract.
+            MLS and builder cooperation rules — not a separate bill at closing
+            in most new-home purchases. Ask for the current compensation
+            disclosure for your specific Heartland Cottages contract.
           </p>
         </div>
       </section>

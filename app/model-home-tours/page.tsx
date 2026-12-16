@@ -17,10 +17,7 @@ export const metadata: Metadata = pageMetadata({
   title: `Heartland Cottages Model Home Tours | Dr. Jan Duffy`,
   description:
     "Tour Heartland Cottages model homes at Tule Springs with Dr. Jan Duffy — registration checklist, plan comparisons, and same-day debrief scheduling.",
-  keywords: [
-    "Heartland Cottages model home tours",
-    ...heartlandSite.keywords,
-  ],
+  keywords: ["Heartland Cottages model home tours", ...heartlandSite.keywords],
 });
 
 const tourSteps = [

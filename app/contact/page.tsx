@@ -74,7 +74,10 @@ export default function ContactPage() {
             </div>
             <div>
               <p className="luxury-eyebrow mb-3">Schedule</p>
-              <h2 className="font-display text-display-md text-ink mb-4" id="schedule">
+              <h2
+                className="font-display text-display-md text-ink mb-4"
+                id="schedule"
+              >
                 Book a Heartland showing
               </h2>
               <p className="text-stone mb-6 leading-relaxed">
@@ -96,7 +99,8 @@ export default function ContactPage() {
               <CalendlyWidget url={calendlyEvents.showing.url} />
               <div className="mt-8 text-sm text-stone space-y-2">
                 <p>
-                  <strong className="text-ink">Office:</strong> {nap.fullAddress}
+                  <strong className="text-ink">Office:</strong>{" "}
+                  {nap.fullAddress}
                 </p>
                 <p>
                   <strong className="text-ink">Hours:</strong> {hoursSummary}

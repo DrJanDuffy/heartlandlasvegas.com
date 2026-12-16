@@ -77,9 +77,7 @@ export default function ReviewsSection({
             >
               {title}
             </h2>
-            <p className="text-lg text-stone max-w-3xl mx-auto">
-              {subtitle}
-            </p>
+            <p className="text-lg text-stone max-w-3xl mx-auto">{subtitle}</p>
           </div>
         ) : null}
 

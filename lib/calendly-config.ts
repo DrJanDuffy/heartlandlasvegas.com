@@ -41,7 +41,8 @@ export const calendly = {
   buyerConsultationUrl: calendlyEvents.buyerConsultation.url,
   marketStrategyUrl: calendlyEvents.marketStrategy.url,
   appointmentUrl: "https://calendly.com/drjanduffy/appointment",
-  listingConsultationUrl: "https://calendly.com/drjanduffy/listing-consultation",
+  listingConsultationUrl:
+    "https://calendly.com/drjanduffy/listing-consultation",
 } as const;
 
 export type PageCalendlyPlan = {

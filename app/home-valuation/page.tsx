@@ -59,9 +59,9 @@ export default function HomeValuationPage() {
             Start with RealScout home value, then verify with comps
           </h2>
           <p className="text-stone text-lg leading-relaxed mb-8">
-            Automated estimates are a starting point only. Dr. Jan Duffy prepares
-            listing pricing from MLS comps and property condition — ask for
-            current market timing before you list near Heartland Cottages.
+            Automated estimates are a starting point only. Dr. Jan Duffy
+            prepares listing pricing from MLS comps and property condition — ask
+            for current market timing before you list near Heartland Cottages.
           </p>
           <RealScoutEmbed widget="home-value" className="min-h-[420px]" />
           <h3 className="font-display text-2xl text-ink mt-10 mb-3">
@@ -69,8 +69,8 @@ export default function HomeValuationPage() {
           </h3>
           <p className="text-stone text-lg leading-relaxed">
             Sellers often fund a Heartland Cottages down payment from a current
-            home. A same-agent valuation plus buyer consultation keeps both sides
-            of the move on one timeline.
+            home. A same-agent valuation plus buyer consultation keeps both
+            sides of the move on one timeline.
           </p>
         </div>
       </section>
