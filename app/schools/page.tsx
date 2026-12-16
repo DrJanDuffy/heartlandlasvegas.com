@@ -1,52 +1,24 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { pageMetadata } from "@/lib/seo";
 import {
-  ccsdLocatorUrl,
-  drHortonListedSchools,
-  heartlandSite,
-} from "@/lib/heartland-site";
-import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import { ccsdLocatorUrl, drHortonListedSchools } from "@/lib/heartland-site";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import { gitBackupUrl, photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/schools",
-  title: `Schools Near Heartland Cottages | CCSD | Dr. Jan Duffy`,
-  description:
-    "CCSD campuses D.R. Horton lists for Heartland Cottages at Tule Springs — verify assignment by address with Dr. Jan Duffy while you search homes.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/schools");
+
+const pageSeo = getHeartlandPageSeo("/schools");
 
 export default function SchoolsPage() {
-  const title =
-    "Schools near Heartland Cottages — verify by address with Dr. Jan Duffy";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/schools",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="schools-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Schools", path: "/schools" },
-        ])}
-        id="schools-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="School assignment in Clark County follows the street address, not the marketing name of the subdivision. Confirm your Heartland Cottages lot before you write an offer — Dr. Jan Duffy helps you run the locator on the exact address."
         photo={photos.centennial}
       />
@@ -56,7 +28,7 @@ export default function SchoolsPage() {
         intro="Different lots can map to different campuses as North Las Vegas builds out. Pair the CCSD check with live MLS homes near Heartland Cottages."
       />
 
-      <section className="py-16 md:py-24 bg-bone">
+      <section className="heartland-section py-16 md:py-24 bg-bone">
         <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-2 items-start">
             <div>
@@ -115,6 +87,8 @@ export default function SchoolsPage() {
         inlineEvent="marketStrategy"
         popupEvent="buyerConsultation"
       />
+
+      <HeartlandPageSeoBundle path="/schools" />
     </main>
   );
 }

@@ -1,54 +1,35 @@
-import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import {
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
 import CtaActions from "@/components/sections/CtaActions";
 import OfficeProximity from "@/components/sections/OfficeProximity";
 import UniqueInterior from "@/components/sections/UniqueInterior";
 import ExpertQuote from "@/components/sections/ExpertQuote";
 import LeftoverBand from "@/components/sections/LeftoverBand";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
-import SchemaScript from "@/components/SchemaScript";
-import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
 import { photos } from "@/lib/media";
 import Link from "next/link";
 import { nap } from "@/lib/contact";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/security-policy",
-  title: "Security Policy | Heartland Cottages | Dr. Jan Duffy",
-  description:
-    "Security policy and responsible disclosure for heartlandlasvegas.com — how Dr. Jan Duffy’s Heartland Cottages site handles reports and third-party tools.",
+export const metadata = {
+  ...heartlandPageMetadata("/security-policy"),
   robots: {
     index: true,
     follow: true,
   },
-});
+};
+
+const pageSeo = getHeartlandPageSeo("/security-policy");
 
 export default function SecurityPolicyPage() {
-  const title = "Security policy for Heartland Cottages home-search inquiries";
   return (
     <main id="main-content" className="min-h-screen bg-bone">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/security-policy",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="security-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Security Policy", path: "/security-policy" },
-        ])}
-        id="security-breadcrumb"
-      />
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="Responsible disclosure and data-handling notes for visitors working with Dr. Jan Duffy to find a home at Heartland Cottages."
         photo={photos.office}
       />
@@ -60,7 +41,7 @@ export default function SecurityPolicyPage() {
         <div className="prose prose-lg max-w-none">
           <LeftoverBand path="/security-policy" />
 
-          <section className="mb-12">
+          <section className="heartland-section mb-12">
             <h2 className="font-display text-display-md text-ink mb-4">
               How to report a security issue
             </h2>
@@ -107,7 +88,7 @@ export default function SecurityPolicyPage() {
           <LeftoverBand path="/security-policy" slot={1} />
 
           {/* Security Measures */}
-          <section className="mb-12">
+          <section className="heartland-section mb-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-gray-50 p-6 rounded-lg">
                 <h3 className="font-semibold text-gray-900 mb-2">
@@ -166,7 +147,7 @@ export default function SecurityPolicyPage() {
           <LeftoverBand path="/security-policy" slot={2} />
 
           {/* Third-Party Services */}
-          <section className="mb-12">
+          <section className="heartland-section mb-12">
             <p className="text-gray-700 mb-4">
               Vendors named on this URL. Keys and wire instructions stay at
               Suite 100:
@@ -206,7 +187,7 @@ export default function SecurityPolicyPage() {
           <LeftoverBand path="/security-policy" slot={3} />
 
           {/* Out of Scope */}
-          <section className="mb-12">
+          <section className="heartland-section mb-12">
             <p className="text-gray-700 mb-4">
               Please do not report the following (not considered
               vulnerabilities):
@@ -222,7 +203,7 @@ export default function SecurityPolicyPage() {
           </section>
 
           {/* Security Best Practices */}
-          <section className="mb-12">
+          <section className="heartland-section mb-12">
             <p className="text-gray-700 mb-4">
               To protect your information when using our site:
             </p>
@@ -240,7 +221,7 @@ export default function SecurityPolicyPage() {
           </section>
 
           {/* Contact */}
-          <section className="mb-12">
+          <section className="heartland-section mb-12">
             <p className="text-gray-700 mb-4">
               For general questions about lockbox access and this URL:
             </p>
@@ -302,6 +283,8 @@ export default function SecurityPolicyPage() {
         inlineEvent="marketStrategy"
         popupEvent="showing"
       />
+
+      <HeartlandPageSeoBundle path="/security-policy" />
     </main>
   );
 }

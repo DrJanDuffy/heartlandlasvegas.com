@@ -1,53 +1,25 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandPersonSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import { generateHeartlandPersonSchema } from "@/lib/heartland-schema";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import { nap, maps } from "@/lib/contact";
 import { gitBackupUrl, photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/about",
-  title: `About Dr. Jan Duffy | Heartland Cottages Buyer Specialist`,
-  description:
-    "Meet Dr. Jan Duffy, Nevada REALTOR® S.0197614.LLC — independent buyer specialist helping clients find a home at Heartland Cottages at Tule Springs.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/about");
+
+const pageSeo = getHeartlandPageSeo("/about");
 
 export default function AboutPage() {
-  const title = "About Dr. Jan Duffy — Heartland Cottages buyer specialist";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/about",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="about-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandPersonSchema()}
-        id="about-person"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about" },
-        ])}
-        id="about-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle={`${nap.shortName} is a Nevada REALTOR® (license ${nap.license}) with ${nap.brokerage}. This site exists to help buyers find a home at Heartland Cottages — not as a builder sales portal.`}
         photo={photos.agent}
         eyebrow={`${nap.brokerage} · ${nap.license}`}
@@ -58,7 +30,7 @@ export default function AboutPage() {
         intro="Dr. Jan Duffy’s RealScout feed covers North Las Vegas and Tule Springs so your Heartland Cottages decision includes live MLS context."
       />
 
-      <section className="py-16 md:py-24 bg-bone">
+      <section className="heartland-section py-16 md:py-24 bg-bone">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-[280px_1fr] gap-10 items-start">
             <div className="relative aspect-[3/4] overflow-hidden bg-ink-soft">
@@ -107,6 +79,11 @@ export default function AboutPage() {
         intro="Book a buyer consultation to plan registration, or schedule a showing when you are ready to walk Heartland Cottages."
         inlineEvent="buyerConsultation"
         popupEvent="showing"
+      />
+
+      <HeartlandPageSeoBundle
+        path="/about"
+        extraSchemas={[generateHeartlandPersonSchema()]}
       />
     </main>
   );

@@ -1,48 +1,23 @@
-import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import RealScoutEmbed from "@/components/heartland/RealScoutEmbed";
 import { photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/home-valuation",
-  title: `Sell or Value a Home Near Heartland Cottages | Dr. Jan Duffy`,
-  description:
-    "Request a home valuation near Heartland Cottages with Dr. Jan Duffy — automated estimate plus comp-driven review for Tule Springs and North Las Vegas sellers.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/home-valuation");
+
+const pageSeo = getHeartlandPageSeo("/home-valuation");
 
 export default function HomeValuationPage() {
-  const title =
-    "Sell or check home value near Heartland Cottages with Dr. Jan Duffy";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/home-valuation",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="valuation-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Home Valuation", path: "/home-valuation" },
-        ])}
-        id="valuation-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="Thinking about selling a resale home near Tule Springs, or comparing a future Heartland Cottages exit? Start with an estimate, then ask Dr. Jan Duffy for comps tied to the same corridor buyers search today."
         photo={photos.sellers}
       />
@@ -52,7 +27,7 @@ export default function HomeValuationPage() {
         intro="Valuation context improves when you see active listings beside sold comps. Use the office feed, then request a consult for pricing strategy."
       />
 
-      <section className="py-16 md:py-24 bg-bone">
+      <section className="heartland-section py-16 md:py-24 bg-bone">
         <div className="container mx-auto px-4 max-w-3xl">
           <p className="luxury-eyebrow mb-4">Estimate</p>
           <h2 className="font-display text-display-md text-ink mb-4">
@@ -81,6 +56,8 @@ export default function HomeValuationPage() {
         inlineEvent="marketStrategy"
         popupEvent="buyerConsultation"
       />
+
+      <HeartlandPageSeoBundle path="/home-valuation" />
     </main>
   );
 }

@@ -1,24 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import { gitBackupUrl, photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/new-construction",
-  title: `New Construction Buyer Agent | Heartland Cottages | Dr. Jan Duffy`,
-  description:
-    "Why use Dr. Jan Duffy when buying D.R. Horton Heartland Cottages — registration, contract review, and independent advice while you find the right home.",
-  keywords: [...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/new-construction");
+
+const pageSeo = getHeartlandPageSeo("/new-construction");
 
 const sections = [
   {
@@ -39,28 +32,10 @@ const sections = [
 ];
 
 export default function NewConstructionPage() {
-  const title =
-    "Why use Dr. Jan Duffy to buy new construction at Heartland Cottages";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/new-construction",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="new-construction-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Your Agent & the Builder", path: "/new-construction" },
-        ])}
-        id="new-construction-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle="On-site sales counselors work for D.R. Horton. Dr. Jan Duffy works for you — same Heartland purchase, separate fiduciary lane, and a parallel MLS search when a resale home fits better."
         photo={photos.consultation}
       />
@@ -73,7 +48,7 @@ export default function NewConstructionPage() {
       {sections.map((section, index) => (
         <section
           key={section.heading}
-          className={`py-16 md:py-20 ${index % 2 === 0 ? "bg-bone" : "bg-bone-warm"}`}
+          className={`heartland-section py-16 md:py-20 ${index % 2 === 0 ? "bg-bone" : "bg-bone-warm"}`}
         >
           <div className="container mx-auto px-4">
             <div className="grid gap-10 lg:grid-cols-2 items-center">
@@ -102,7 +77,7 @@ export default function NewConstructionPage() {
         </section>
       ))}
 
-      <section className="py-16 bg-ink text-bone">
+      <section className="heartland-section py-16 bg-ink text-bone">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <h2 className="font-display text-display-md mb-4">
             What does buyer representation cost on a Heartland purchase?
@@ -122,6 +97,8 @@ export default function NewConstructionPage() {
         inlineEvent="buyerConsultation"
         popupEvent="showing"
       />
+
+      <HeartlandPageSeoBundle path="/new-construction" />
     </main>
   );
 }

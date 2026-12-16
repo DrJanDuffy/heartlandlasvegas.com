@@ -1,24 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { pageMetadata } from "@/lib/seo";
-import { heartlandSite } from "@/lib/heartland-site";
 import {
-  generateHeartlandBreadcrumbSchema,
-  generateHeartlandWebPageSchema,
-} from "@/lib/heartland-schema";
-import SchemaScript from "@/components/SchemaScript";
+  getHeartlandPageSeo,
+  heartlandPageMetadata,
+} from "@/lib/heartland-page-seo";
+import { heartlandSite } from "@/lib/heartland-site";
+import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
 import { gitBackupUrl, photos } from "@/lib/media";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/model-home-tours",
-  title: `Heartland Cottages Model Home Tours | Dr. Jan Duffy`,
-  description:
-    "Tour Heartland Cottages model homes at Tule Springs with Dr. Jan Duffy — registration checklist, plan comparisons, and same-day debrief scheduling.",
-  keywords: ["Heartland Cottages model home tours", ...heartlandSite.keywords],
-});
+export const metadata = heartlandPageMetadata("/model-home-tours");
+
+const pageSeo = getHeartlandPageSeo("/model-home-tours");
 
 const tourSteps = [
   {
@@ -40,27 +34,10 @@ const tourSteps = [
 ];
 
 export default function ModelHomeToursPage() {
-  const title = "Heartland Cottages model home tours with Dr. Jan Duffy";
   return (
     <main id="main-content">
-      <SchemaScript
-        schema={generateHeartlandWebPageSchema({
-          path: "/model-home-tours",
-          name: title,
-          description: String(metadata.description),
-        })}
-        id="tours-webpage"
-      />
-      <SchemaScript
-        schema={generateHeartlandBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Model Tours", path: "/model-home-tours" },
-        ])}
-        id="tours-breadcrumb"
-      />
-
       <HeartlandPageHero
-        title={title}
+        title={pageSeo.h1}
         subtitle={`D.R. Horton lists the Heartland Cottages sales office at ${heartlandSite.builderSalesOffice}. Confirm which plans are modeled and current hours on drhorton.com before you drive — then tour with your own agent.`}
         photo={photos.newConstruction}
       />
@@ -70,7 +47,7 @@ export default function ModelHomeToursPage() {
         intro="After the model walk, search nearby for-sale homes so your Heartland decision includes resale alternatives in the same corridor."
       />
 
-      <section className="py-16 md:py-24 bg-bone">
+      <section className="heartland-section py-16 md:py-24 bg-bone">
         <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-2 items-start">
             <div>
@@ -107,7 +84,7 @@ export default function ModelHomeToursPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-bone-warm">
+      <section className="heartland-section py-16 bg-bone-warm">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <h2 className="font-display text-display-md text-ink mb-4">
             Same-day debrief keeps measurements useful
@@ -126,6 +103,8 @@ export default function ModelHomeToursPage() {
         inlineEvent="showing"
         popupEvent="buyerConsultation"
       />
+
+      <HeartlandPageSeoBundle path="/model-home-tours" />
     </main>
   );
 }
