@@ -113,10 +113,7 @@ export default function BuyersPage() {
         popupEvent="showing"
       />
 
-      <HeartlandPageSeoBundle
-        path="/buyers"
-        extraSchemas={[howToSchema]}
-      />
+      <HeartlandPageSeoBundle path="/buyers" extraSchemas={[howToSchema]} />
     </main>
   );
 }

@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { heartlandPageMetadata, getHeartlandPageSeo } from "@/lib/heartland-page-seo";
+import {
+  heartlandPageMetadata,
+  getHeartlandPageSeo,
+} from "@/lib/heartland-page-seo";
 import { floorPlans, heartlandSite } from "@/lib/heartland-site";
 import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundle";
 import CtaButtons from "@/components/heartland/CtaButtons";
