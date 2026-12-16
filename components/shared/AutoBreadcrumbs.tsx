@@ -6,7 +6,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   about: "About",
   contact: "Contact",
   faq: "FAQ",
-  "home-valuation": "Home Valuation",
+  "home-valuation": "Sell / Home Value",
   "new-construction": "Your Agent & the Builder",
   "security-policy": "Security Policy",
   "floor-plans": "Cottages Floor Plans",

@@ -10,10 +10,11 @@ import { heartlandFaqs, heartlandSite, floorPlans } from "./heartland-site";
 import type { HeartlandFaqItem } from "./heartland-page-seo";
 import { photoForPath } from "./media";
 
+/** Approximate pin for D.R. Horton Heartland Cottages sales office (358 Tiffany Springs Ave.). */
 const heartlandCommunityGeo = {
   "@type": "GeoCoordinates" as const,
-  latitude: 36.2869,
-  longitude: -115.1688,
+  latitude: 36.295,
+  longitude: -115.145,
 };
 
 function openingHoursSpecification() {
