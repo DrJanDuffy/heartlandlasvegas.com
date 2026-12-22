@@ -1,6 +1,6 @@
-import { Phone, Navigation, Clock } from "lucide-react";
+import { Phone, CalendarDays, Clock } from "lucide-react";
 import Link from "next/link";
-import { ctaPhone, nap, hoursSummary, maps } from "@/lib/contact";
+import { ctaPhone, nap, hoursSummary, bookCallUrl } from "@/lib/contact";
 
 export default function LocalTrustBar() {
   return (
@@ -9,7 +9,7 @@ export default function LocalTrustBar() {
         <p className="min-w-0 truncate">
           <span className="font-semibold text-bone">{nap.shortName}</span>
           <span className="text-stone-light"> · {nap.brokerage} · </span>
-          <span>{nap.fullAddress}</span>
+          <span>License {nap.license}</span>
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 shrink-0">
           <span className="inline-flex items-center text-bone/70">
@@ -33,13 +33,13 @@ export default function LocalTrustBar() {
             </Link>
           )}
           <a
-            href={maps.directionsUrl}
+            href={bookCallUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             className="inline-flex items-center hover:text-champagne-light"
           >
-            <Navigation className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-            Directions
+            <CalendarDays className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
+            Book a call
           </a>
         </div>
       </div>

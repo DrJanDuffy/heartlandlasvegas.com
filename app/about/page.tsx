@@ -8,7 +8,7 @@ import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundl
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import HeartlandScheduleBand from "@/components/heartland/HeartlandScheduleBand";
-import { nap, maps } from "@/lib/contact";
+import { nap, bookCallUrl } from "@/lib/contact";
 import { gitBackupUrl, photos } from "@/lib/media";
 
 export const metadata = heartlandPageMetadata("/about");
@@ -58,16 +58,16 @@ export default function AboutPage() {
                 Office & hours
               </h3>
               <p className="text-stone leading-relaxed mb-4">
-                Office: {nap.fullAddress}. Hours: Mon–Fri 9am–6pm, Sat 10am–4pm,
-                Sun by appointment.
+                {nap.brokerage} · License {nap.license}. Hours: Mon–Fri
+                9am–6pm, Sat 10am–4pm, Sun by appointment.
               </p>
               <a
-                href={maps.directionsUrl}
+                href={bookCallUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="text-champagne-dark font-semibold hover:text-ink transition-colors"
               >
-                Directions to the office →
+                Book a call →
               </a>
             </div>
           </div>

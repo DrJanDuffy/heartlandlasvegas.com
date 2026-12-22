@@ -14,8 +14,8 @@ export type UniqueInteriorCopy = {
 
 export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   "/neighborhoods/summerlin": {
-    h2: "What a Summerlin tour from Lake Mead Blvd actually covers",
-    body: "From 9406 W Lake Mead Blvd, Suite 100 we typically start in The Trails or Pueblo, then loop Red Rock Country Club if the budget includes golf-course streets. Palo Verde High School commute minutes are mapped to each listing before we leave the office.",
+    h2: "What a Summerlin tour from our office actually covers",
+    body: "From our office we typically start in The Trails or Pueblo, then loop Red Rock Country Club if the budget includes golf-course streets. Palo Verde High School commute minutes are mapped to each listing before we leave the office.",
     facts: [
       "150+ parks and 150+ miles of trails inside the Howard Hughes villages",
       "10–15 minute drive from the GBP office pin to most Summerlin streets",
@@ -27,7 +27,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/neighborhoods/the-ridges": {
     h2: "Guard-gate timing for The Ridges estate showings",
-    body: "Ridges appointments are booked from Suite 100 so gate lists and off-market windows are confirmed before we drive. Typical run is 15–20 minutes from 9406 W Lake Mead Blvd. We do not text estate addresses on unsecured threads.",
+    body: "Ridges appointments are booked from our office so gate lists and off-market windows are confirmed before we drive. Typical run is 15–20 minutes from our office. We do not text estate addresses on unsecured threads.",
     facts: [
       "Custom estates, golf, and ridge-top views above Red Rock Country Club",
       "Guard-gate check-in coordinated the morning of the tour",
@@ -39,7 +39,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/neighborhoods/southern-highlands": {
     h2: "South-valley golf and ridge streets in one tour block",
-    body: "Southern Highlands is 25–35 minutes via I-15 south from the Lake Mead Blvd office. We group golf-course fairway lots and ridge-top streets into one south-valley block so you are not crossing the valley twice.",
+    body: "Southern Highlands is 25–35 minutes via I-15 south from our office. We group golf-course fairway lots and ridge-top streets into one south-valley block so you are not crossing the valley twice.",
     facts: [
       "Championship golf, clubhouse, and ridge-top custom homes",
       "Typical Strip drive about 15 minutes once you are on I-15",
@@ -47,11 +47,11 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
     ],
     h3: "Clubhouse, fairways, and I-15 access",
     h3Body:
-      "Ask for current HOA dues, golf membership rules, and commute minutes to Harry Reid International Airport. Use the contact form at /contact to schedule the south-valley block from Suite 100.",
+      "Ask for current HOA dues, golf membership rules, and commute minutes to Harry Reid International Airport. Use the contact form at /contact to schedule the south-valley block from our office.",
   },
   "/neighborhoods/skye-canyon": {
     h2: "Skye Canyon model rows and resale streets in one northwest loop",
-    body: "Skye Canyon is 20–25 minutes via the 215 from 9406 W Lake Mead Blvd. Builder registration happens at the office first. Then we walk model rows and adjacent resale streets without a second freeway hop.",
+    body: "Skye Canyon is 20–25 minutes via the 215 from our office. Builder registration happens at the office first. Then we walk model rows and adjacent resale streets without a second freeway hop.",
     facts: [
       "New construction plus resales next to Skye Center and trailheads",
       "Floyd Lamb Park sits immediately west of the villages",
@@ -63,7 +63,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/neighborhoods/centennial-hills": {
     h2: "Mountain-view streets near Floyd Lamb from the office pin",
-    body: "Centennial Hills is 15–20 minutes via US-95 from Suite 100. We compare mountain-view lots near Centennial Hills Park with closer-in streets toward the hospital campus, then map Arbor View High School commute minutes by address.",
+    body: "Centennial Hills is 15–20 minutes via US-95 from our office. We compare mountain-view lots near Centennial Hills Park with closer-in streets toward the hospital campus, then map Arbor View High School commute minutes by address.",
     facts: [
       "Northwest Las Vegas with US-95 access and desert mountain backdrop",
       "Centennial Center retail and Centennial Hills Park on the same loop",
@@ -83,11 +83,11 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
     ],
     h3: "The District as the tour midpoint",
     h3Body:
-      "We often park at The District, then fan out to golf-course HOAs and interior streets. Use the contact form at /contact to start that Henderson block from Lake Mead Blvd.",
+      "We often park at The District, then fan out to golf-course HOAs and interior streets. Use the contact form at /contact to start that Henderson block from our office.",
   },
   "/neighborhoods/inspirada": {
     h2: "Inspirada amenity center and builder rows as a south Henderson block",
-    body: "Inspirada is 30–40 minutes from 9406 W Lake Mead Blvd. Tours hit the central park, amenity center, zero-entry pool, and builder/resale rows in one south Henderson run.",
+    body: "Inspirada is 30–40 minutes from our office. Tours hit the central park, amenity center, zero-entry pool, and builder/resale rows in one south Henderson run.",
     facts: [
       "Median about $525,000 (January 2026)",
       "Central park, walking paths, and resort-style rec campus",
@@ -99,11 +99,11 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/neighborhoods/henderson": {
     h2: "Henderson villages sequenced from one west-valley start",
-    body: "Green Valley, Anthem, Inspirada, Water Street, and Lake Las Vegas are not interchangeable. From Suite 100 we pick two contrasting villages and tour them as a 25–35 minute east run so you compare trees vs new rec campuses in one afternoon.",
+    body: "Green Valley, Anthem, Inspirada, Water Street, and Lake Las Vegas are not interchangeable. From our office we pick two contrasting villages and tour them as a 25–35 minute east run so you compare trees vs new rec campuses in one afternoon.",
     facts: [
       "Nevada's second-largest city; 60+ parks and 15–25 minute Strip drives by village",
       "Coronado High School commute is a common Henderson comparison",
-      "Office NAP matches Google Business: 9406 W Lake Mead Blvd, Suite 100",
+      "Office NAP matches Google Business: our office",
     ],
     h3: "Which Henderson village first",
     h3Body:
@@ -123,7 +123,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/neighborhoods/north-las-vegas": {
     h2: "Aliante, Craig Road, and new villages grouped as a north tour",
-    body: "North Las Vegas is 20–25 minutes via US-95 / I-15. Aliante recreation, Craig Road employment corridors, and new-construction villages are sequenced together from Suite 100.",
+    body: "North Las Vegas is 20–25 minutes via US-95 / I-15. Aliante recreation, Craig Road employment corridors, and new-construction villages are sequenced together from our office.",
     facts: [
       "Entry price points often $350,000–$450,000 for newer product",
       "Legacy High School commute is a common named-campus check",
@@ -135,7 +135,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/55-plus-communities/sun-city-summerlin": {
     h2: "Three golf campuses and four rec centers without a long freeway run",
-    body: "Sun City Summerlin is 10–15 minutes from 9406 W Lake Mead Blvd. Highland Falls, Palm Valley, and Eagle Crest plus Mountain Shadows, Sun Shadows, Pinnacle, and Desert Vista rec centers can be previewed in one west-valley afternoon.",
+    body: "Sun City Summerlin is 10–15 minutes from our office. Highland Falls, Palm Valley, and Eagle Crest plus Mountain Shadows, Sun Shadows, Pinnacle, and Desert Vista rec centers can be previewed in one west-valley afternoon.",
     facts: [
       "About 7,700 homes; prices typically $320,000–$850,000",
       "HOA about $155–$195/month (confirm current packet)",
@@ -143,15 +143,15 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
     ],
     h3: "Rec-center tour before you pick a street",
     h3Body:
-      "We walk one rec center and one golf campus before writing offers so you know the amenity you will actually use. Use the contact form at /contact. Age-restriction rules are reviewed at Suite 100 first.",
+      "We walk one rec center and one golf campus before writing offers so you know the amenity you will actually use. Use the contact form at /contact. Age-restriction rules are reviewed at our office first.",
   },
   "/55-plus-communities/sun-city-anthem": {
     h2: "Anthem Center and upper-elevation streets as a Henderson 55+ block",
-    body: "Sun City Anthem is 30–35 minutes from the Lake Mead Blvd pin. Anthem Center, golf, and upper-elevation streets are one Henderson 55+ block—not mixed with Summerlin 55+ the same morning.",
+    body: "Sun City Anthem is 30–35 minutes from our office. Anthem Center, golf, and upper-elevation streets are one Henderson 55+ block—not mixed with Summerlin 55+ the same morning.",
     facts: [
       "Del Webb 55+ campus in Henderson with golf and rec",
       "McCullough Range views on many upper streets",
-      "HOA and age-qualification rules reviewed at Suite 100 before the drive",
+      "HOA and age-qualification rules reviewed at our office before the drive",
     ],
     h3: "Golf fairways against the McCullough Range",
     h3Body:
@@ -159,7 +159,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/55-plus-communities/trilogy-summerlin": {
     h2: "Trilogy clubhouse, spa, and Shea plans on the office side of the valley",
-    body: "Trilogy at Summerlin is 12–18 minutes from Suite 100. Clubhouse, spa, and Shea Homes plan rows sit on the same west-valley side as 9406 W Lake Mead Blvd—no Henderson freeway tax.",
+    body: "Trilogy at Summerlin is 12–18 minutes from our office. Clubhouse, spa, and Shea Homes plan rows sit on the same west-valley side as our office—no Henderson freeway tax.",
     facts: [
       "Shea 55+ campus with resort clubhouse and pool terrace",
       "Downtown Summerlin retail is a short hop after the clubhouse",
@@ -167,15 +167,15 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
     ],
     h3: "Clubhouse pool terrace as the first stop",
     h3Body:
-      "See the amenity you will pay HOA for, then walk plans. Use the contact form at /contact. Berkshire Hathaway HomeServices Nevada Properties holds the listing or buyer paperwork at Suite 100.",
+      "See the amenity you will pay HOA for, then walk plans. Use the contact form at /contact. Berkshire Hathaway HomeServices Nevada Properties holds the listing or buyer paperwork at our office.",
   },
   "/55-plus-communities/heritage-stonebridge": {
-    h2: "24/7 gate and Downtown Summerlin retail from Lake Mead Blvd",
+    h2: "24/7 gate and Downtown Summerlin retail from our office",
     body: "Heritage at Stonebridge is 12–18 minutes from the GBP office. The staffed gate and Downtown Summerlin retail are a short west-valley hop—useful if you want 55+ with a Summerlin ZIP and a gate, not a 7,700-home campus.",
     facts: [
       "Smaller 55+ campus with a staffed gate",
       "Downtown Summerlin shops and dining next door",
-      "Age-restriction and guest rules reviewed at Suite 100",
+      "Age-restriction and guest rules reviewed at our office",
     ],
     h3: "Gate arrival, then clubhouse",
     h3Body:
@@ -183,7 +183,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/55-plus-communities/solera-anthem": {
     h2: "Solera's 1,200-home campus toured with nearby Anthem parks",
-    body: "Solera at Anthem is 30–35 minutes from Suite 100. This smaller 55+ campus (about 1,200 homes) is toured with nearby Anthem parks rather than hopscotching the whole valley. All residents must be 55+ here—confirm the HOA occupancy rule in writing.",
+    body: "Solera at Anthem is 30–35 minutes from our office. This smaller 55+ campus (about 1,200 homes) is toured with nearby Anthem parks rather than hopscotching the whole valley. All residents must be 55+ here—confirm the HOA occupancy rule in writing.",
     facts: [
       "Typical list range about $380,000–$650,000",
       "HOA often cited about $170–$210/month (confirm packet)",
@@ -195,7 +195,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/55-plus-communities/sun-city-aliante": {
     h2: "18-hole course and rec campus next to the Aliante retail strip",
-    body: "Sun City Aliante is 20–25 minutes from 9406 W Lake Mead Blvd. The golf course and rec campus sit next to Aliante retail for a compact north tour—no need to add Henderson the same day.",
+    body: "Sun City Aliante is 20–25 minutes from our office. The golf course and rec campus sit next to Aliante retail for a compact north tour—no need to add Henderson the same day.",
     facts: [
       "North Las Vegas 55+ with golf and rec in one campus",
       "Aliante Casino and retail strip adjacent",
@@ -211,15 +211,15 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
     facts: [
       "Henderson lake setting with golf and Del Webb plans",
       "Longer drive is the trade for water and golf context",
-      "HOA and dock/golf rules reviewed at Suite 100 first",
+      "HOA and dock/golf rules reviewed at our office first",
     ],
     h3: "Shoreline and golf before floor plans",
     h3Body:
-      "See the lake and golf setting, then walk interiors. Use the contact form at /contact. Start at 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134.",
+      "See the lake and golf setting, then walk interiors. Use the contact form at /contact. Start at our office.",
   },
   "/": {
     h2: "Same-day Summerlin-then-Henderson routing from the Maps pin",
-    body: "Buyer and seller appointments start at Berkshire Hathaway HomeServices Nevada Properties, 9406 W Lake Mead Blvd, Suite 100. We loop Summerlin first (10–15 minutes) and Henderson second (25–35 minutes) so you are not crisscrossing I-15.",
+    body: "Buyer and seller appointments start at Berkshire Hathaway HomeServices Nevada Properties. We loop Summerlin first (10–15 minutes) and Henderson second (25–35 minutes) so you are not crisscrossing I-15.",
     facts: [
       "GBP name, address, and Google listing address match this pin",
       "Use the contact form or Calendly for a same-day showing window",
@@ -230,8 +230,8 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
       "Mon–Fri 9am–6pm, Sat 10am–4pm, Sunday by appointment. License S.0197614.LLC. Book a consult, then we drive. Directions and Google Reviews links are in the footer on every page.",
   },
   "/about": {
-    h2: "Meet Dr. Jan Duffy at Suite 100, not a call center",
-    body: "License S.0197614.LLC appointments are held at 9406 W Lake Mead Blvd, Suite 100 unless we meet at a listing. The west-valley office is the Google Business pin—walk in during posted hours or book Calendly.",
+    h2: "Meet Dr. Jan Duffy at our office, not a call center",
+    body: "License S.0197614.LLC appointments are held at our office unless we meet at a listing. The west-valley office is the Google Business pin—walk in during posted hours or book Calendly.",
     facts: [
       "Brokerage: Berkshire Hathaway HomeServices Nevada Properties",
       "Markets: Las Vegas, Henderson, Summerlin",
@@ -239,13 +239,13 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
     ],
     h3: "Parking, hours, and the consult desk",
     h3Body:
-      "Visitor parking faces W Lake Mead Blvd. Bring pre-approval or an APN. Use the contact form at /contact if you need a Sunday appointment.",
+      " Bring pre-approval or an APN. Use the contact form at /contact if you need a Sunday appointment.",
   },
   "/contact": {
     h2: "Walk-in desk and Calendly showings from the same pin",
-    body: "Walk-ins during posted hours are welcome at Suite 100. Calendly showings can start here and continue to the property. Email homes@heyberkshire.com for documents; do not send listing keys by unsecured email.",
+    body: "Walk-ins during posted hours are welcome at our office. Calendly showings can start here and continue to the property. Email homes@heyberkshire.com for documents; do not send listing keys by unsecured email.",
     facts: [
-      "Address: 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134",
+      "",
       "Use the contact form or Calendly · ",
       "Map embed, Directions, and View Google Reviews are on this page and the footer",
     ],
@@ -257,7 +257,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
     h2: "This page exists so Maps, GBP, and the website say the same thing",
     body: "Name, address, and Google listing address match the Google listing. Use the contact form or Calendly for a same-day reply. Hours, map pin, reviews, and photos on this URL are kept aligned with the Business Profile.",
     facts: [
-      "9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134",
+      "Our office",
       "Mon–Fri 9am–6pm, Sat 10am–4pm, Sunday by appointment",
       "Reviews, posts, and photos should match what you see on Google",
     ],
@@ -267,7 +267,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/faq": {
     h2: "Live Q&A is 10 minutes from most Summerlin villages",
-    body: "Bring loan pre-approval and a target ZIP to Suite 100. We map commute minutes to listings from this desk instead of answering with valley-wide averages only.",
+    body: "Bring loan pre-approval and a target ZIP to our office. We map commute minutes to listings from this desk instead of answering with valley-wide averages only.",
     facts: [
       "FAQs below are Fair Housing-safe: square footage, amenities, named campuses, commute times",
       "Contact via /contact",
@@ -279,7 +279,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/services": {
     h2: "Buy, sell, 55+, and relocation paperwork start at one desk",
-    body: "Each service meeting starts at 9406 W Lake Mead Blvd, Suite 100 so MLS, showing routes, and BHHS paperwork use the same west-valley start.",
+    body: "Each service meeting starts at our office so MLS, showing routes, and BHHS paperwork use the same west-valley start.",
     facts: [
       "Buyer representation, listing, 55+ campuses, California relocation",
       "RealScout handles property matching; we do not duplicate that engine",
@@ -290,24 +290,24 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
       "Use the contact form at /contact. We will not send you to a generic city page—each service has its own interior and next-step CTA.",
   },
   "/security-policy": {
-    h2: "Showing access and data questions stay at Suite 100",
+    h2: "Showing access and data questions stay at our office",
     body: "Privacy, lockbox, and showing-access questions are handled at the office. We do not collect listing keys by unsecured email.",
     facts: [
       "Email homes@heyberkshire.com for written policy questions",
       "Office  matches GBP · CTA ",
-      "Address: 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134",
+      "",
     ],
     h3: "What we will not do",
     h3Body:
       "No unsecured key photos, no off-platform wire instructions. Use the contact form at /contact if a message claiming to be Dr. Jan asks you to change wiring details.",
   },
   "/listings": {
-    h2: "Live MLS search, then a sequenced tour from Lake Mead Blvd",
+    h2: "Live MLS search, then a sequenced tour from our office",
     body: "Save RealScout results on this page, then we sequence Summerlin, Henderson, or 55+ stops from the office pin. This hub is the search chassis—not a copy of the buyer-process page.",
     facts: [
       "Agent ID QWdlbnQtMjI1MDUw on RealScout widgets",
       "MLS disclaimer and listing attribution stay visible",
-      "Same-day tours start at 9406 W Lake Mead Blvd, Suite 100",
+      "Same-day tours start at our office",
     ],
     h3: "How to use the live search without getting lost",
     h3Body:
@@ -315,7 +315,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/home-valuation": {
     h2: "Comps at the desk, then photos at the house",
-    body: "Bring the APN or address to Suite 100. Comps are pulled here before we drive to the house for photos and pricing. Overpriced homes sit; we price to recent closed sales, not a wish list.",
+    body: "Bring the APN or address to our office. Comps are pulled here before we drive to the house for photos and pricing. Overpriced homes sit; we price to recent closed sales, not a wish list.",
     facts: [
       "CMA review on-site or at your property",
       "BHHS marketing scope is set before the photographer is booked",
@@ -327,7 +327,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/new-construction": {
     h2: "Register the buyer agent before any model-home visit",
-    body: "Most Las Vegas and Henderson builders require your agent on the first visit. Register Dr. Jan Duffy at 9406 W Lake Mead Blvd, Suite 100 before you walk a model row in Skye Canyon, Inspirada, or Cadence.",
+    body: "Most Las Vegas and Henderson builders require your agent on the first visit. Register Dr. Jan Duffy at our office before you walk a model row in Skye Canyon, Inspirada, or Cadence.",
     facts: [
       "Registration first, models second",
       "Incentives and lot premiums change weekly—do not rely on last month's flyer",
@@ -339,7 +339,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/buyers": {
     h2: "Pre-approval, search criteria, and first-tour routing at one desk",
-    body: "Buyer-agent onboarding happens at Suite 100 so you are not touring without a plan. RealScout does matching; we sequence the drives and the offer.",
+    body: "Buyer-agent onboarding happens at our office so you are not touring without a plan. RealScout does matching; we sequence the drives and the offer.",
     facts: [
       "Named campuses and commute minutes, not school ratings as slogans",
       "Use the contact form at /contact to start",
@@ -351,7 +351,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/buyers/first-time-buyers": {
     h2: "FHA, VA, and Nevada down-payment programs before the first tour",
-    body: "First-time paperwork is reviewed at 9406 W Lake Mead Blvd, Suite 100. Then we schedule model or resale tours. North Las Vegas, Mountains Edge, and Centennial Hills are common entry ZIPs—compared by square footage and commute, not slogans.",
+    body: "First-time paperwork is reviewed at our office. Then we schedule model or resale tours. North Las Vegas, Mountains Edge, and Centennial Hills are common entry ZIPs—compared by square footage and commute, not slogans.",
     facts: [
       "Lender intro and program checklist at this desk",
       "Arbor View High School and Legacy High School commute mapping by address",
@@ -363,7 +363,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/buyers/california-relocator": {
     h2: "California sale proceeds vs Las Vegas ZIP targets, then a tour week",
-    body: "We compare your California net to Las Vegas ZIP targets at Suite 100 (or video), then schedule a concentrated Summerlin-then-Henderson tour week so you are not flying in for a random open-house hopscotch.",
+    body: "We compare your California net to Las Vegas ZIP targets at our office (or video), then schedule a concentrated Summerlin-then-Henderson tour week so you are not flying in for a random open-house hopscotch.",
     facts: [
       "No state income tax in Nevada; property-tax and insurance still apply",
       "Palo Verde High School and Coronado High School are named commute checks",
@@ -375,7 +375,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/buyers/luxury-homes-las-vegas": {
     h2: "Private luxury search—gate codes stay off group texts",
-    body: "The Ridges is about 15–20 minutes from Suite 100. Gate codes and off-market times are confirmed here. This page is the buyer luxury search; the /luxury-homes hub is listing-or-search intake for either side.",
+    body: "The Ridges is about 15–20 minutes from our office. Gate codes and off-market times are confirmed here. This page is the buyer luxury search; the /luxury-homes hub is listing-or-search intake for either side.",
     facts: [
       "H1 on this URL: Private Luxury Home Search in Las Vegas",
       "Silverado High School commute is a Henderson luxury check when relevant",
@@ -386,7 +386,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
       "Tell Dr. Jan the view you want (Strip, Red Rock, or golf). We will not send a PDF of 40 estates. Use the contact form at /contact.",
   },
   "/sellers": {
-    h2: "Pricing and BHHS marketing scoped at Suite 100, then the CMA walkthrough",
+    h2: "Pricing and BHHS marketing scoped at our office, then the CMA walkthrough",
     body: "Listing prep happens at the office, then we go on-site. Homes priced above last month's closes sit. We price to the comps and launch BHHS marketing once photos are done.",
     facts: [
       "Photographer and copy are booked after the walkthrough",
@@ -399,7 +399,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/sellers/move-up": {
     h2: "Sale and purchase timed from one west-valley start",
-    body: "We map your current home and your next ZIP so both tours share 9406 W Lake Mead Blvd as the start. Contingent vs non-contingent is a numbers conversation, not a pep talk.",
+    body: "We map your current home and your next ZIP so both tours share our office as the start. Contingent vs non-contingent is a numbers conversation, not a pep talk.",
     facts: [
       "Two stops from this pin on tour days",
       "Palo Verde vs Coronado commute if campuses matter to the next house",
@@ -410,8 +410,8 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
       "See the next street before you price the current one, or at least the same week. Use the contact form at /contact.",
   },
   "/sellers/downsizing": {
-    h2: "List the larger home or tour 55+ the same day from Lake Mead Blvd",
-    body: "Sun City Summerlin is 10–15 minutes from Suite 100. We can list the larger home and preview 55+ campuses the same afternoon so you are not guessing at square footage you have not walked.",
+    h2: "List the larger home or tour 55+ the same day from our office",
+    body: "Sun City Summerlin is 10–15 minutes from our office. We can list the larger home and preview 55+ campuses the same afternoon so you are not guessing at square footage you have not walked.",
     facts: [
       "HOA-maintained 55+ vs a smaller resale with a yard",
       "Age-restriction rules reviewed before you tour",
@@ -423,7 +423,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/sellers/relocation": {
     h2: "Las Vegas closing dates lined up with the next city",
-    body: "BHHS destination agents are briefed from this office so your Las Vegas sale and the next purchase share a calendar. Outbound sale coordination is a Suite 100 plus destination-agent call.",
+    body: "BHHS destination agents are briefed from this office so your Las Vegas sale and the next purchase share a calendar. Outbound sale coordination is a our office plus destination-agent call.",
     facts: [
       "Corporate and individual relocations",
       "Named campuses and commute times for the destination if you stay local first",
@@ -433,8 +433,8 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
     h3Body: "Bring both contract drafts to the desk. Use the contact form at /contact.",
   },
   "/sellers/divorce-probate": {
-    h2: "Court dates and showing access at Suite 100, not the lobby",
-    body: "Confidential file review is by appointment at 9406 W Lake Mead Blvd, Suite 100. Court dates, attorney contacts, and lockbox rules are handled here—not in a public lobby conversation.",
+    h2: "Court dates and showing access at our office, not the lobby",
+    body: "Confidential file review is by appointment at our office. Court dates, attorney contacts, and lockbox rules are handled here—not in a public lobby conversation.",
     facts: [
       "Neutral process, documented access, written offers",
       "Use the contact form at /contact to schedule a private slot",
@@ -458,7 +458,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/investment-properties": {
     h2: "Rent comps and HOA rental rules before the area drive",
-    body: "Cap-rate review happens at Suite 100. Then we tour North Las Vegas, Henderson, or southwest ZIP clusters. HOA rental caps kill deals—we check them before you fly in.",
+    body: "Cap-rate review happens at our office. Then we tour North Las Vegas, Henderson, or southwest ZIP clusters. HOA rental caps kill deals—we check them before you fly in.",
     facts: [
       "Downtown and mid-rise product vs suburban 3/2 rentals",
       "Named campus commutes only as a location fact, not a targeting pitch",
@@ -480,11 +480,11 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
       "We confirm HOA vendor lists and drone rules before listing day. Use the contact form at /contact.",
   },
   "/why-berkshire-hathaway": {
-    h2: "BHHS network samples at Suite 100 before you sign a listing agreement",
+    h2: "BHHS network samples at our office before you sign a listing agreement",
     body: "Brand questions are answered on-site: referral network, listing marketing samples, and who actually answers the phone. Dr. Jan Duffy, license S.0197614.LLC, Berkshire Hathaway HomeServices Nevada Properties.",
     facts: [
       "Global referral network for inbound and outbound moves",
-      "Local showing still starts at 9406 W Lake Mead Blvd, Suite 100",
+      "Local showing still starts at our office",
       "Use the contact form at /contact",
     ],
     h3: "Reputation is the brokerage; the work is the agent",
@@ -504,7 +504,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/market-update": {
     h2: "This week's numbers against your address or buyer criteria",
-    body: "Weekly stats are interpreted at this desk or by phone from Suite 100—not as a valley-wide average only.",
+    body: "Weekly stats are interpreted at this desk or by phone from our office—not as a valley-wide average only.",
     facts: [
       "DOM and inventory move; we will not invent a rate or a price",
       "Office hours Mon–Fri 9am–6pm, Sat 10am–4pm",
@@ -516,7 +516,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/market-report": {
     h2: "Full CMA and report review with the property address in the room",
-    body: "Bring the property address to 9406 W Lake Mead Blvd, Suite 100. We pull comps at this desk and map them to your next step—list, wait, or buy.",
+    body: "Bring the property address to our office. We pull comps at this desk and map them to your next step—list, wait, or buy.",
     facts: [
       "Report date on this page: January 2026",
       "Area breakdown is not a substitute for a CMA on one APN",
@@ -528,7 +528,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/neighborhoods": {
     h2: "Two contrasting areas from one west-valley start",
-    body: "Neighborhood comparison starts at Suite 100. Example: Summerlin (10–15 min) vs Green Valley (25–35 min) in one afternoon so the difference is trees, HOA, and commute—not a slogan.",
+    body: "Neighborhood comparison starts at our office. Example: Summerlin (10–15 min) vs Green Valley (25–35 min) in one afternoon so the difference is trees, HOA, and commute—not a slogan.",
     facts: [
       "Each community page has its own H1 photo and drive-time note",
       "Named campuses and commute times, not ratings as marketing",
@@ -540,7 +540,7 @@ export const uniqueInteriors: Record<string, UniqueInteriorCopy> = {
   },
   "/55-plus-communities": {
     h2: "Age-restriction rules at the desk, clubhouses on the drive",
-    body: "Sun City Summerlin is 10–15 minutes; Anthem campuses are 30–35. HOA packets and HOPA occupancy rules are reviewed at Suite 100 before we drive to clubhouses.",
+    body: "Sun City Summerlin is 10–15 minutes; Anthem campuses are 30–35. HOA packets and HOPA occupancy rules are reviewed at our office before we drive to clubhouses.",
     facts: [
       "Price bands on this hub span roughly $280,000–$1.2 million depending on campus",
       "California relocators: we still tour by amenity, not by slogan",

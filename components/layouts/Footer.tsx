@@ -1,17 +1,16 @@
 import Link from "next/link";
 import {
   Mail,
-  MapPin,
+  CalendarDays,
   Facebook,
   Instagram,
   Linkedin,
   Youtube,
-  Navigation,
 } from "lucide-react";
 import {
   nap,
   businessHours,
-  maps,
+  bookCallUrl,
   socialProfiles,
   SITE_URL,
   ctaPhone,
@@ -36,13 +35,11 @@ export default function Footer() {
               Tule Springs and North Las Vegas resale search. License{" "}
               {nap.license}.
             </p>
-            <address className="not-italic text-bone/65 text-sm mb-4 leading-relaxed">
-              {nap.street}
-              <br />
-              {nap.city}, {nap.state} {nap.zip}
-            </address>
             <p className="text-bone/70 text-xs tracking-wide">
               {nap.brokerage}
+            </p>
+            <p className="text-bone/70 text-xs tracking-wide">
+              License {nap.license}
             </p>
           </div>
 
@@ -80,24 +77,17 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={maps.directionsUrl}
+                  href={bookCallUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                   className="inline-flex items-center hover:text-champagne-light transition-colors"
                 >
-                  <Navigation
+                  <CalendarDays
                     className="h-4 w-4 mr-2 shrink-0"
                     aria-hidden="true"
                   />
-                  Directions to office
+                  Book a call
                 </a>
-              </li>
-              <li className="flex items-start">
-                <MapPin
-                  className="h-4 w-4 mr-2 mt-0.5 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{nap.fullAddress}</span>
               </li>
               {ctaPhone ? (
                 <li>

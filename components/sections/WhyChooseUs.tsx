@@ -56,13 +56,12 @@ export default function WhyChooseUs() {
             id="why-choose-heading"
             className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 scroll-mt-32"
           >
-            Start at 9406 W Lake Mead Blvd — then we drive Summerlin or
-            Henderson
+            Start at our office — then we drive Summerlin or Henderson
           </h2>
           <HeadingPhoto path="/" level="h2" photo={photos.agent} priority />
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
             Appointments start at Berkshire Hathaway HomeServices Nevada
-            Properties, Suite 100. We sequence the tour from this desk — not a
+            Properties. We sequence the tour from this desk — not a
             call center.
           </p>
         </div>
@@ -87,7 +86,7 @@ export default function WhyChooseUs() {
           })}
         </div>
         <p className="text-sm text-slate-600 mt-10 mb-6 text-center">
-          {nap.brokerage} · {nap.fullAddress}.
+          {nap.brokerage} · License {nap.license}.
         </p>
         <CtaActions variant="onLight" />
         <div className="text-center mt-10">

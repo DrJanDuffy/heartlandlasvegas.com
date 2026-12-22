@@ -37,7 +37,7 @@ export default function CtaButtons({
         />
       </div>
       <p className={`mt-6 text-left text-xs tracking-wide ${napClass}`}>
-        {nap.brokerage} · {nap.fullAddress}
+        {nap.brokerage} · License {nap.license}
         {ctaPhone ? ` · Call ${ctaPhone.display}` : ""}
       </p>
     </div>

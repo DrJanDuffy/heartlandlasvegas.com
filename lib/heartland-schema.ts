@@ -1,7 +1,6 @@
 import {
   SITE_URL,
   nap,
-  geo,
   businessHours,
   SITE_PHONE,
   socialProfiles,
@@ -42,16 +41,9 @@ export function generateHeartlandLocalBusinessSchema() {
     logo: `${SITE_URL}/images/agent/dr-jan-duffy-headshot.jpg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: nap.street,
       addressLocality: nap.city,
       addressRegion: nap.state,
-      postalCode: nap.zip,
       addressCountry: "US",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: geo.latitude,
-      longitude: geo.longitude,
     },
     openingHoursSpecification: openingHoursSpecification(),
     areaServed: [
@@ -109,10 +101,8 @@ export function generateHeartlandPersonSchema() {
     knowsAbout: heartlandSite.keywords,
     address: {
       "@type": "PostalAddress",
-      streetAddress: nap.street,
       addressLocality: nap.city,
       addressRegion: nap.state,
-      postalCode: nap.zip,
       addressCountry: "US",
     },
     sameAs: [

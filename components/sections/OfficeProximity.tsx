@@ -2,8 +2,7 @@ import Link from "next/link";
 import {
   ctaPhone,
   googleReviewsUrl,
-  maps,
-  nap,
+  bookCallUrl,
 } from "@/lib/contact";
 
 type PlaceDrive = {
@@ -81,7 +80,7 @@ const byPath: Record<string, PlaceDrive> = {
   "/55-plus-communities/heritage-stonebridge": {
     place: "Heritage at Stonebridge",
     driveMinutes: "12–18 minutes",
-    note: "The 24/7 gate and Downtown Summerlin retail are a short west-valley hop from Lake Mead Blvd.",
+    note: "The 24/7 gate and Downtown Summerlin retail are a short west-valley hop from our office.",
   },
   "/55-plus-communities/solera-anthem": {
     place: "Solera at Anthem",
@@ -106,7 +105,7 @@ const byPath: Record<string, PlaceDrive> = {
   "/about": {
     place: "an in-person consult with Dr. Jan Duffy",
     driveMinutes: "you are already at the pin",
-    note: "License S.0197614.LLC appointments are held at Suite 100 unless we meet at a listing.",
+    note: "License S.0197614.LLC appointments are held at our office unless we meet at a listing.",
   },
   "/contact": {
     place: "the contact desk",
@@ -131,12 +130,12 @@ const byPath: Record<string, PlaceDrive> = {
   "/security-policy": {
     place: "privacy questions",
     driveMinutes: "email or office visit",
-    note: "Data and showing-access questions are handled at Suite 100; we do not collect listing keys by unsecured email.",
+    note: "Data and showing-access questions are handled at our office; we do not collect listing keys by unsecured email.",
   },
   "/listings": {
     place: "live MLS search follow-up",
     driveMinutes: "same-day tours from this pin",
-    note: "Save the RealScout results, then we sequence Summerlin, Henderson, or 55+ stops from Lake Mead Blvd.",
+    note: "Save the RealScout results, then we sequence Summerlin, Henderson, or 55+ stops from our office.",
   },
   "/home-valuation": {
     place: "a CMA review",
@@ -171,7 +170,7 @@ const byPath: Record<string, PlaceDrive> = {
   "/sellers": {
     place: "listing appointment prep",
     driveMinutes: "we come to your house after this brief",
-    note: "Pricing, photos, and BHHS marketing are scoped at Suite 100, then we go on-site for the CMA walkthrough.",
+    note: "Pricing, photos, and BHHS marketing are scoped at our office, then we go on-site for the CMA walkthrough.",
   },
   "/sellers/move-up": {
     place: "sale-and-purchase timing",
@@ -181,7 +180,7 @@ const byPath: Record<string, PlaceDrive> = {
   "/sellers/downsizing": {
     place: "downsize and 55+ options",
     driveMinutes: "10–15 minutes to Sun City Summerlin",
-    note: "List the larger home first or tour 55+ campuses the same day—both start from Lake Mead Blvd.",
+    note: "List the larger home first or tour 55+ campuses the same day—both start from our office.",
   },
   "/sellers/relocation": {
     place: "outbound sale coordination",
@@ -190,7 +189,7 @@ const byPath: Record<string, PlaceDrive> = {
   },
   "/sellers/divorce-probate": {
     place: "confidential file review",
-    driveMinutes: "by appointment at Suite 100",
+    driveMinutes: "by appointment at our office",
     note: "Court dates, attorney contacts, and showing access are handled here—not in a public lobby conversation.",
   },
   "/relocation": {
@@ -211,7 +210,7 @@ const byPath: Record<string, PlaceDrive> = {
   "/why-berkshire-hathaway": {
     place: "brand and representation questions",
     driveMinutes: "on-site",
-    note: "BHHS network referrals and listing marketing samples are shown at Suite 100 before you commit to a listing agreement.",
+    note: "BHHS network referrals and listing marketing samples are shown at our office before you commit to a listing agreement.",
   },
   "/market-insights": {
     place: "market briefing",
@@ -251,15 +250,16 @@ export default function OfficeProximity({ path }: OfficeProximityProps) {
   return (
     <aside className="max-w-4xl mx-auto mb-16 rounded-xl border border-slate-200 bg-slate-50 p-6 md:p-8">
       <h2 className="text-2xl font-bold text-slate-900 mb-3">
-        Drive time from {nap.street} to {row.place}
+        Drive time from our office to {row.place}
       </h2>
       <p className="text-slate-700 mb-4">
-        Showings start from Berkshire Hathaway HomeServices Nevada Properties at{" "}
-        {nap.fullAddress}. Typical drive to {row.place} is {row.driveMinutes}.{" "}
+        Showings start from our Berkshire Hathaway HomeServices Nevada
+        Properties office. Typical drive to {row.place} is {row.driveMinutes}.{" "}
         {row.note}
       </p>
       <p className="text-sm text-slate-600 mb-4">
-        Office: {nap.fullAddress}. Hours: Mon–Fri 9am–6pm, Sat 10am–4pm, Sunday by
+        Berkshire Hathaway HomeServices Nevada Properties · License
+        S.0197614.LLC. Hours: Mon–Fri 9am–6pm, Sat 10am–4pm, Sunday by
         appointment. {ctaPhone ? `Call or text ${ctaPhone.display}.` : "Use the contact form or Calendly."}
       </p>
       <div className="flex flex-col sm:flex-row gap-3">
@@ -279,20 +279,12 @@ export default function OfficeProximity({ path }: OfficeProximityProps) {
           </Link>
         )}
         <a
-          href={maps.directionsUrl}
+          href={bookCallUrl}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener"
           className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md border border-slate-300 text-slate-900 font-semibold hover:bg-white"
         >
-          Directions to the office
-        </a>
-        <a
-          href={maps.placeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md border border-slate-300 text-slate-900 font-semibold hover:bg-white"
-        >
-          Open in Google Maps
+          Book a call
         </a>
         <a
           href={googleReviewsUrl}

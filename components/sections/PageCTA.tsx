@@ -1,5 +1,5 @@
-import { Navigation, Star } from "lucide-react";
-import { nap, maps, googleReviewsUrl } from "@/lib/contact";
+import { CalendarDays, Star } from "lucide-react";
+import { nap, bookCallUrl, googleReviewsUrl } from "@/lib/contact";
 import CtaActions from "@/components/sections/CtaActions";
 
 type PageCTAProps = {
@@ -24,16 +24,15 @@ export default function PageCTA({
         <p className="mt-6 text-blue-200 text-sm">
           {nap.shortName} | License {nap.license} | {nap.brokerage}
         </p>
-        <p className="mt-2 text-blue-200 text-sm">{nap.fullAddress}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm">
           <a
-            href={maps.directionsUrl}
+            href={bookCallUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             className="inline-flex items-center text-blue-100 hover:text-white underline-offset-2 hover:underline"
           >
-            <Navigation className="h-4 w-4 mr-1" aria-hidden="true" />
-            Directions
+            <CalendarDays className="h-4 w-4 mr-1" aria-hidden="true" />
+            Book a call
           </a>
           <a
             href={googleReviewsUrl}

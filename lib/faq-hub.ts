@@ -22,23 +22,23 @@ export type FaqHubCategory = {
 export const faqHubCategories: FaqHubCategory[] = [
   {
     id: "bhhs",
-    h2: "BHHS Nevada Properties at Suite 100 — not a national slogan",
+    h2: "BHHS Nevada Properties at our office — not a national slogan",
     items: [
       {
         q: "Where do I see local BHHS samples before I pick an agent?",
-        a: "At 9406 W Lake Mead Blvd, Suite 100. Photography, remarks, and who answers the phone are shown here. Use the contact form at /contact.",
+        a: "At our office. Photography, remarks, and who answers the phone are shown here. Use the contact form at /contact.",
       },
       {
         q: "Is Berkshire Hathaway HomeServices owned by Warren Buffett?",
         a: "BHHS is part of HSF Affiliates LLC, a joint venture of Berkshire Hathaway Inc. and HomeServices of America. Local work is Dr. Jan Duffy, license S.0197614.LLC, BHHS Nevada Properties.",
       },
       {
-        q: "Which cities does this office actually tour from Lake Mead Blvd?",
-        a: "Las Vegas, Henderson, North Las Vegas, and Clark County streets we can time from Suite 100. Specialized pages exist for Summerlin, The Ridges, Skye Canyon, Southern Highlands, Green Valley, and Inspirada. Use the contact form at /contact.",
+        q: "Which cities does this office actually tour from our office?",
+        a: "Las Vegas, Henderson, North Las Vegas, and Clark County streets we can time from our office. Specialized pages exist for Summerlin, The Ridges, Skye Canyon, Southern Highlands, Green Valley, and Inspirada. Use the contact form at /contact.",
       },
       {
         q: "Is BHHS commission posted as a higher rate on this site?",
-        a: "No. Commission is negotiated in writing at the appointment. We walk every cost at Suite 100. Use the contact form at /contact.",
+        a: "No. Commission is negotiated in writing at the appointment. We walk every cost at our office. Use the contact form at /contact.",
       },
     ],
   },
@@ -51,7 +51,7 @@ export const faqHubCategories: FaqHubCategory[] = [
         a: "Typically 30–45 days. Cash can close in about 7–14 days when title is clean. Timeline still depends on financing, inspections, and contingencies. Use the contact form at /contact.",
       },
       {
-        q: "Do I need a pre-approval before the first Suite 100 meeting?",
+        q: "Do I need a pre-approval before the first office meeting?",
         a: "A letter helps on competitive streets, but the first desk meeting can start without it. We introduce local lenders from this office. Use the contact form at /contact.",
       },
       {
@@ -60,7 +60,7 @@ export const faqHubCategories: FaqHubCategory[] = [
       },
       {
         q: "Do I register Dr. Jan before walking a builder model?",
-        a: "Yes. Most Las Vegas and Henderson builders require your agent on the first visit. Start at Suite 100, then the model row. Use the contact form at /contact.",
+        a: "Yes. Most Las Vegas and Henderson builders require your agent on the first visit. Start at our office, then the model row. Use the contact form at /contact.",
       },
     ],
   },
@@ -70,7 +70,7 @@ export const faqHubCategories: FaqHubCategory[] = [
     items: [
       {
         q: "Where is a listing CMA pulled before photography is booked?",
-        a: "At Suite 100, then we walk the house. Overpriced homes sit. We price to recent closes. Use the contact form at /contact.",
+        a: "At our office, then we walk the house. Overpriced homes sit. We price to recent closes. Use the contact form at /contact.",
       },
       {
         q: "What January 2026 days-on-market figures did this hub last publish?",
@@ -82,7 +82,7 @@ export const faqHubCategories: FaqHubCategory[] = [
       },
       {
         q: "How does BHHS market a listing once photos are done?",
-        a: "Professional photography, virtual tours, MLS syndication, BHHS network exposure, and paid digital. Scope is set at Suite 100 before the photographer is booked.",
+        a: "Professional photography, virtual tours, MLS syndication, BHHS network exposure, and paid digital. Scope is set at our office before the photographer is booked.",
       },
     ],
   },
@@ -92,7 +92,7 @@ export const faqHubCategories: FaqHubCategory[] = [
     items: [
       {
         q: "Where are rent comps and HOA rental caps reviewed?",
-        a: "At Suite 100 before you fly in. HOA rental caps kill deals. Then we tour North Las Vegas, Henderson, or southwest ZIP clusters. Use the contact form at /contact.",
+        a: "At our office before you fly in. HOA rental caps kill deals. Then we tour North Las Vegas, Henderson, or southwest ZIP clusters. Use the contact form at /contact.",
       },
       {
         q: "What cash-on-cash range did this hub last publish?",
@@ -110,7 +110,7 @@ export const faqHubCategories: FaqHubCategory[] = [
     items: [
       {
         q: "Can BHHS coordinate the origin-city sale with this office?",
-        a: "Yes. Origin and destination agents are briefed from Suite 100 so both contracts share a calendar. Use the contact form at /contact.",
+        a: "Yes. Origin and destination agents are briefed from our office so both contracts share a calendar. Use the contact form at /contact.",
       },
       {
         q: "Which named campuses do we time on Day 1 vs Day 2?",
@@ -132,7 +132,7 @@ export const faqHubCategories: FaqHubCategory[] = [
       },
       {
         q: "Which number do I call vs the office/GBP line?",
-        a: "Client CTA is . Office/GBP is . Email homes@heyberkshire.com. Address: 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134.",
+        a: "Client CTA is . Office/GBP is . Email homes@heyberkshire.com. ",
       },
       {
         q: "What closed-volume snapshot did this hub last publish?",

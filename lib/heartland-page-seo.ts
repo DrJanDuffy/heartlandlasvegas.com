@@ -274,12 +274,12 @@ export const heartlandPageSeo = {
     h1: "Contact Dr. Jan Duffy about Heartland Cottages",
     breadcrumbName: "Contact",
     geoSummary:
-      "9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134 · Heartland Cottages buyer inquiries",
+      "Berkshire Hathaway HomeServices Nevada Properties · License S.0197614.LLC · Heartland Cottages buyer inquiries",
     aeoFaqs: [
       {
         question: "How do I reach Dr. Jan Duffy about Heartland Cottages?",
         answer:
-          "Use the contact form on heartlandlasvegas.com or book Calendly — private showing, 30-minute buyer consultation, or 15-minute market strategy. Office: 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134.",
+          "Use the contact form on heartlandlasvegas.com or book Calendly — private showing, 30-minute buyer consultation, or 15-minute market strategy.",
       },
     ],
   },

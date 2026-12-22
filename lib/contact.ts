@@ -44,16 +44,8 @@ export const nap = {
   license: "S.0197614.LLC",
   email: "homes@heyberkshire.com",
   emailHref: "mailto:homes@heyberkshire.com",
-  street: "9406 W Lake Mead Blvd, Suite 100",
   city: "Las Vegas",
   state: "NV",
-  zip: "89134",
-  fullAddress: "9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134",
-} as const;
-
-export const geo = {
-  latitude: 36.1941,
-  longitude: -115.2678,
 } as const;
 
 export const businessHours = [
@@ -99,14 +91,8 @@ export const businessHours = [
 export const hoursSummary =
   "Mon–Fri 9am–6pm · Sat 10am–4pm · Sun by appointment";
 
-export const maps = {
-  embedSrc:
-    "https://maps.google.com/maps?q=9406+W+Lake+Mead+Blvd+Suite+100+Las+Vegas+NV+89134&z=15&output=embed",
-  directionsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=9406+W+Lake+Mead+Blvd+Suite+100,+Las+Vegas,+NV+89134",
-  placeUrl:
-    "https://www.google.com/maps/search/?api=1&query=9406+W+Lake+Mead+Blvd+Suite+100+Las+Vegas+NV+89134",
-} as const;
+export const bookCallUrl =
+  "https://calendly.com/drjanduffy/15min?utm_source=heartlandlasvegas-com&utm_medium=website&utm_campaign=book-a-call";
 
 export const googleReviewsUrl =
   "https://www.google.com/search?q=Dr+Jan+Duffy+Berkshire+Hathaway+HomeServices+Nevada+Properties+reviews";

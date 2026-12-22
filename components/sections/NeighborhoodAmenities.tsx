@@ -33,7 +33,7 @@ export default function NeighborhoodAmenities({
           ))}
         </ul>
         <p className="text-slate-600 text-sm">
-          {nap.brokerage} · {nap.fullAddress}.
+          {nap.brokerage} · License {nap.license}.
         </p>
       </div>
     </div>

@@ -18,11 +18,11 @@ export type SellerFaqCopy = {
 
 export const sellerFaqs: Record<string, SellerFaqCopy> = {
   "/sellers": {
-    h2: "CMA at Suite 100, then photos — not a generic selling FAQ",
+    h2: "CMA at our office, then photos — not a generic selling FAQ",
     items: [
       {
         q: "Where does listing prep start before the photographer is booked?",
-        a: "At 9406 W Lake Mead Blvd, Suite 100. Comps are pulled here, then we walk the house. Overpriced homes sit. We price to recent closes, then book BHHS photography. Use the contact form at /contact.",
+        a: "At our office. Comps are pulled here, then we walk the house. Overpriced homes sit. We price to recent closes, then book BHHS photography. Use the contact form at /contact.",
       },
       {
         q: "What January 2026 days-on-market figure did this page last publish?",
@@ -30,11 +30,11 @@ export const sellerFaqs: Record<string, SellerFaqCopy> = {
       },
       {
         q: "How does BHHS market a listing once photos are done?",
-        a: "Professional photography, virtual tours, drone when the HOA allows it, MLS syndication, BHHS network exposure, and paid digital. Marketing scope is set at Suite 100 before the photographer is booked. Use the contact form at /contact.",
+        a: "Professional photography, virtual tours, drone when the HOA allows it, MLS syndication, BHHS network exposure, and paid digital. Marketing scope is set at our office before the photographer is booked. Use the contact form at /contact.",
       },
       {
         q: "Are commission rates posted on this page?",
-        a: "No. Commission is negotiated in writing at the listing appointment. We walk every cost at 9406 W Lake Mead Blvd, Suite 100. Use the contact form at /contact..",
+        a: "No. Commission is negotiated in writing at the listing appointment. We walk every cost at our office. Use the contact form at /contact..",
       },
     ],
   },
@@ -42,12 +42,12 @@ export const sellerFaqs: Record<string, SellerFaqCopy> = {
     h2: "Contingent vs cash-to-close before you price the current house",
     items: [
       {
-        q: "How do we time the sale and the next ZIP from Suite 100?",
-        a: "We map the current home and the next street so both tours share 9406 W Lake Mead Blvd as the start. Contingent vs non-contingent is a numbers conversation, not a pep talk. Use the contact form at /contact.",
+        q: "How do we time the sale and the next ZIP from our office?",
+        a: "We map the current home and the next street so both tours share our office as the start. Contingent vs non-contingent is a numbers conversation, not a pep talk. Use the contact form at /contact.",
       },
       {
         q: "What equity range did this page last publish for 2015–2021 purchases?",
-        a: "This page last published a planning range of about $100,000–$250,000+ if you bought between 2015 and 2021 with roughly 20–40% equity. That is not your CMA. Bring the APN to Suite 100.",
+        a: "This page last published a planning range of about $100,000–$250,000+ if you bought between 2015 and 2021 with roughly 20–40% equity. That is not your CMA. Bring the APN to our office.",
       },
       {
         q: "Do we list blind and then shop, or see the next street first?",
@@ -60,11 +60,11 @@ export const sellerFaqs: Record<string, SellerFaqCopy> = {
     ],
   },
   "/sellers/downsizing": {
-    h2: "HOA packet and rec-campus walk — downsizing questions at Suite 100",
+    h2: "HOA packet and rec-campus walk — downsizing questions at our office",
     items: [
       {
         q: "Can we list the larger home and preview 55+ the same afternoon?",
-        a: "Yes. Sun City Summerlin is 10–15 minutes from Suite 100. We can list the larger home and walk a rec campus the same day so you are not guessing at square footage you have not measured. Use the contact form at /contact.",
+        a: "Yes. Sun City Summerlin is 10–15 minutes from our office. We can list the larger home and walk a rec campus the same day so you are not guessing at square footage you have not measured. Use the contact form at /contact.",
       },
       {
         q: "What net-equity range did this page last publish for a 4–5 bedroom to 55+ move?",
@@ -72,7 +72,7 @@ export const sellerFaqs: Record<string, SellerFaqCopy> = {
       },
       {
         q: "How do we choose between Sun City Summerlin and a smaller resale with a yard?",
-        a: "HOA packet, rec-campus use, yard maintenance, and drive time from 9406 W Lake Mead Blvd. Age-restriction rules are reviewed at the desk before the tour. Use the contact form at /contact.",
+        a: "HOA packet, rec-campus use, yard maintenance, and drive time from our office. Age-restriction rules are reviewed at the desk before the tour. Use the contact form at /contact.",
       },
       {
         q: "What occupancy rule do we review before a 55+ downsizing tour?",
@@ -81,15 +81,15 @@ export const sellerFaqs: Record<string, SellerFaqCopy> = {
     ],
   },
   "/sellers/relocation": {
-    h2: "Lockbox after you leave — outbound sale questions from Suite 100",
+    h2: "Lockbox after you leave — outbound sale questions from our office",
     items: [
       {
         q: "If the job starts in three weeks, where does the listing file open?",
-        a: "At Suite 100 the same day you call. We can list immediately, price to last month's closes, and manage lockbox access after you leave. This page last published 2–4 week urgent sales as possible, not promised. Use the contact form at /contact.",
+        a: "At our office the same day you call. We can list immediately, price to last month's closes, and manage lockbox access after you leave. This page last published 2–4 week urgent sales as possible, not promised. Use the contact form at /contact.",
       },
       {
         q: "Should the Las Vegas closing share a calendar with the next city?",
-        a: "Yes. BHHS destination agents are briefed from this office so the sale and the next purchase share dates. Bring both contract drafts to 9406 W Lake Mead Blvd, Suite 100. Use the contact form at /contact.",
+        a: "Yes. BHHS destination agents are briefed from this office so the sale and the next purchase share dates. Bring both contract drafts to our office. Use the contact form at /contact.",
       },
       {
         q: "What did this page last publish about corporate buyouts vs open-market?",
@@ -97,7 +97,7 @@ export const sellerFaqs: Record<string, SellerFaqCopy> = {
       },
       {
         q: "How are showings handled after you have already left Las Vegas?",
-        a: "Lockbox access, feedback, and offer presentation by video from Suite 100. Partially furnished often shows better than empty — we decide what to leave before you pack. Use the contact form at /contact.",
+        a: "Lockbox access, feedback, and offer presentation by video from our office. Partially furnished often shows better than empty — we decide what to leave before you pack. Use the contact form at /contact.",
       },
     ],
   },
@@ -106,7 +106,7 @@ export const sellerFaqs: Record<string, SellerFaqCopy> = {
     items: [
       {
         q: "Where are court dates and lockbox rules reviewed?",
-        a: "By appointment at 9406 W Lake Mead Blvd, Suite 100. Court dates, attorney contacts, and access rules are not a public-lobby conversation. Use the contact form at /contact to book a private slot.",
+        a: "By appointment at our office. Court dates, attorney contacts, and access rules are not a public-lobby conversation. Use the contact form at /contact to book a private slot.",
       },
       {
         q: "What Nevada probate timing did this page last publish?",

@@ -33,15 +33,8 @@ export const agentInfo = {
 export const officeInfo = {
   name: "Berkshire Hathaway HomeServices Nevada Properties",
   address: {
-    street: "9406 W Lake Mead Blvd, Suite 100",
     city: "Las Vegas",
     state: "NV",
-    zip: "89134",
-    full: "9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134",
-  },
-  coordinates: {
-    lat: 36.1941,
-    lng: -115.2678,
   },
   phone: ctaPhone?.display ?? null,
   phoneTel: ctaPhone?.href ?? null,

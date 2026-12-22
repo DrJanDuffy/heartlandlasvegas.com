@@ -8,7 +8,7 @@ export async function GET() {
 - Canonical: ${SITE_URL}
 - Agent: Dr. Jan Duffy, Nevada REALTOR® S.0197614.LLC
 - Brokerage: Berkshire Hathaway HomeServices Nevada Properties
-- Office: 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134
+- License: S.0197614.LLC
 - Primary topic: Find a home at Heartland Cottages (1550, 1700, 1865 plans); model tours; new-construction buyer representation; nearby MLS search
 - Contact: /contact (form + Calendly showing / buyer consultation / 15-min strategy) — no public phone on this site yet
 - MLS search: RealScout office listings on every page (agent id QWdlbnQtMjI1MDUw)

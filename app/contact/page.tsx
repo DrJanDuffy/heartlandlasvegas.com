@@ -10,7 +10,7 @@ import HeartlandPageSeoBundle from "@/components/heartland/HeartlandPageSeoBundl
 import HeartlandPageHero from "@/components/heartland/HeartlandPageHero";
 import HeartlandListingsBand from "@/components/heartland/HeartlandListingsBand";
 import { calendlyEvents } from "@/lib/calendly-config";
-import { LEAD_SOURCE, maps, nap, hoursSummary } from "@/lib/contact";
+import { LEAD_SOURCE, bookCallUrl, nap, hoursSummary } from "@/lib/contact";
 import { photos } from "@/lib/media";
 
 export const metadata = heartlandPageMetadata("/contact");
@@ -76,20 +76,21 @@ export default function ContactPage() {
               <CalendlyWidget url={calendlyEvents.showing.url} />
               <div className="mt-8 text-sm text-stone space-y-2">
                 <p>
-                  <strong className="text-ink">Office:</strong>{" "}
-                  {nap.fullAddress}
+                  {nap.brokerage}
+                  <br />
+                  License {nap.license}
                 </p>
                 <p>
                   <strong className="text-ink">Hours:</strong> {hoursSummary}
                 </p>
                 <p>
                   <a
-                    href={maps.directionsUrl}
+                    href={bookCallUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener"
                     className="text-champagne-dark font-semibold hover:text-ink"
                   >
-                    Get directions
+                    Book a call
                   </a>
                 </p>
                 <p>

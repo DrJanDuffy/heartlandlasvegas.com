@@ -16,10 +16,10 @@ export default function UniqueInterior({
   if (!copy) return null;
 
   const h2 = listingId
-    ? `Showing plan for MLS ${listingId} from ${nap.street}`
+    ? `Showing plan for MLS ${listingId} from our office`
     : copy.h2;
   const body = listingId
-    ? `Live MLS reference ${listingId} is routed from ${nap.fullAddress} unless we meet at the property. ${copy.body}`
+    ? `Live MLS reference ${listingId} is routed from our office unless we meet at the property. ${copy.body}`
     : copy.body;
 
   return (
@@ -43,7 +43,7 @@ export default function UniqueInterior({
       <HeadingPhoto path={path} level="h3" />
       <p className="text-slate-700 mb-6">{copy.h3Body}</p>
       <p className="text-sm text-slate-600 mb-6">
-        {nap.brokerage} · {nap.fullAddress}.
+        {nap.brokerage} · License {nap.license}.
       </p>
       <CtaActions variant="onLight" />
     </section>
